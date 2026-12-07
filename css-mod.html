@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mod()</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .vakjes {
+      display: grid;
+      grid-template-columns: repeat(6, 60px);
+      gap: 10px;
+    }
+
+    .vakjes div {
+      height: 60px;
+      background: gray;
+      color: white;
+      text-align: center;
+      line-height: 60px;
+    }
+
+    /* om de 3 een andere kleur */
+    .vakjes div {
+      background: hsl(calc(mod(var(--i), 3) * 120deg) 70% 45%);
+      rotate: calc(mod(var(--i), 2) * 10deg);
+    }
+
+    /* mod(-7, 3) is 2, dus 2 * 100px */
+    .balk {
+      height: 30px;
+      background: orange;
+      width: calc(mod(-7, 3) * 100px);
+    }
+  </style>
+</head>
+<body>
+  <h1>mod()</h1>
+
+  <p>mod() geeft de rest van een deling. mod(7, 3) is 1, want 7 gedeeld door 3 is 2 en dan hou je 1 over. Daarmee kun je patronen maken die zich herhalen, zonder :nth-child() of JavaScript.</p>
+
+  <p>Elk vakje heeft een --i van 0 tot 11. mod(var(--i), 3) geeft dan steeds 0, 1, 2, 0, 1, 2. Dat getal keer 120deg wordt de kleur, dus om de 3 vakjes komt dezelfde kleur terug. mod(var(--i), 2) geeft 0, 1, 0, 1, daarmee draait elk 2e vakje.</p>
+
+  <pre>
+.vakjes div {
+  background: hsl(calc(mod(var(--i), 3) * 120deg) 70% 45%);
+  rotate: calc(mod(var(--i), 2) * 10deg);
+}
+  </pre>
+
+  <div class="vakjes">
+    <div style="--i: 0">0</div>
+    <div style="--i: 1">1</div>
+    <div style="--i: 2">2</div>
+    <div style="--i: 3">3</div>
+    <div style="--i: 4">4</div>
+    <div style="--i: 5">5</div>
+    <div style="--i: 6">6</div>
+    <div style="--i: 7">7</div>
+    <div style="--i: 8">8</div>
+    <div style="--i: 9">9</div>
+    <div style="--i: 10">10</div>
+    <div style="--i: 11">11</div>
+  </div>
+
+  <h2>verschil met rem()</h2>
+
+  <p>Er is ook rem() (niet de unit, de functie). Bij positieve getallen doen ze hetzelfde, maar bij negatieve getallen niet. mod() krijgt het teken van het getal waardoor je deelt, rem() het teken van het getal dat je deelt. Dus mod(-7, 3) is 2 en rem(-7, 3) is -1.</p>
+
+  <p>Deze balk is mod(-7, 3) * 100px = 200px breed:</p>
+
+  <div class="balk"></div>
+
+  <p><a href="index.html">terug</a></p>
+</body>
+</html>

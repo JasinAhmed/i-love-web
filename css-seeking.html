@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>:seeking</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    video {
+      width: 500px;
+      max-width: 100%;
+      border: 5px solid transparent;
+    }
+
+    /* als je aan het doorspoelen bent */
+    video:seeking {
+      border-color: red;
+      filter: grayscale(1);
+    }
+
+    .tekst {
+      display: none;
+      color: red;
+    }
+
+    body:has(video:seeking) .tekst {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>:seeking</h1>
+
+  <p>:seeking werkt op video en audio. Het is actief als je aan het doorspoelen bent. Speel de video af en sleep in de tijdlijn.</p>
+
+  <video controls muted src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+
+  <p class="tekst">aan het spoelen...</p>
+
+  <p>Als je in de tijdlijn sleept krijgt de video een rode rand en wordt hij grijs. Er verschijnt ook een tekst. Dat komt door :has(): als er in de body een video is die :seeking is, laat ik de tekst zien. Hier is dus geen JavaScript voor nodig.</p>
+
+  <pre>
+video:seeking {
+  border-color: red;
+  filter: grayscale(1);
+}
+
+body:has(video:seeking) .tekst {
+  display: block;
+}
+  </pre>
+
+  <p>Er zijn tegelijk nog meer van dit soort pseudo-classes bijgekomen: :playing, :paused, :buffering, :stalled, :muted en :volume-locked. Daarmee kun je met CSS reageren op wat de video aan het doen is.</p>
+
+  <p><a href="index.html">terug</a></p>
+</body>
+</html>

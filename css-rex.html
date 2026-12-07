@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rex</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .groot {
+      font-size: 40px;
+    }
+
+    .balk {
+      height: 30px;
+      margin-bottom: 10px;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* ex kijkt naar de font-size van het element zelf */
+    .ex {
+      width: 20ex;
+      background: tomato;
+    }
+
+    /* rex kijkt altijd naar de font-size van html */
+    .rex {
+      width: 20rex;
+      background: slateblue;
+    }
+  </style>
+</head>
+<body>
+  <h1>rex</h1>
+
+  <p>ex is de hoogte van een kleine letter x in het font. Als de font-size groter wordt, wordt 1ex ook groter.</p>
+
+  <p>rex is hetzelfde, maar kijkt altijd naar het html element (de root) en niet naar het element zelf. Het is dus net als rem en em: em hangt af van de parent, rem altijd van html.</p>
+
+  <p>Hieronder twee balken van 20ex en 20rex. Daarna nog een keer in een div met font-size 40px.</p>
+
+  <h2>normale font-size</h2>
+  <div class="balk ex">20ex</div>
+  <div class="balk rex">20rex</div>
+
+  <h2>font-size 40px</h2>
+  <div class="groot">
+    <div class="balk ex">20ex</div>
+    <div class="balk rex">20rex</div>
+  </div>
+
+  <p>De ex balk wordt groter omdat de font-size groter is. De rex balk blijft hetzelfde omdat html niet veranderd is.</p>
+
+  <pre>
+.ex  { width: 20ex; }   /* hangt af van de eigen font-size */
+.rex { width: 20rex; }  /* hangt af van de font-size van html */
+  </pre>
+
+  <p>Handig als je iets wil laten meeschalen met je basis lettergrootte, bijvoorbeeld een icoontje naast tekst, zonder dat het groter wordt in een grote kop. Samen met rex zijn ook rch, rcap en ric toegevoegd.</p>
+
+  <p><a href="index.html">terug</a></p>
+</body>
+</html>
