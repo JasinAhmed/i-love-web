@@ -1,81 +1,99 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mod()</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.5;
-      padding: 20px;
-    }
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>mod()</title>
+	<style>
+		:root {
+			--color-text: hsl(0 0% 10%);
+			--color-fallback: hsl(0 0% 35%);
+			--color-bar: hsl(30 80% 32%);
+			--size-square: 3.75rem;
+		}
 
-    .vakjes {
-      display: grid;
-      grid-template-columns: repeat(6, 60px);
-      gap: 10px;
-    }
+		body {
+			padding: 1.25rem;
+			color: var(--color-text);
+			font-family: Arial, sans-serif;
+			line-height: 1.5;
+		}
 
-    .vakjes div {
-      height: 60px;
-      background: gray;
-      color: white;
-      text-align: center;
-      line-height: 60px;
-    }
+		a:is(:hover, :focus-visible) {
+			text-decoration-style: wavy;
+		}
 
-    /* om de 3 een andere kleur */
-    .vakjes div {
-      background: hsl(calc(mod(var(--i), 3) * 120deg) 70% 45%);
-      rotate: calc(mod(var(--i), 2) * 10deg);
-    }
+		.squares {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, var(--size-square));
+			gap: .6rem;
+			padding: 0;
+			list-style: none;
 
-    /* mod(-7, 3) is 2, dus 2 * 100px */
-    .balk {
-      height: 30px;
-      background: orange;
-      width: calc(mod(-7, 3) * 100px);
-    }
-  </style>
+			li {
+				height: var(--size-square);
+				background: var(--color-fallback);
+				color: white;
+				line-height: var(--size-square);
+				text-align: center;
+
+				/* Progressive enhancement: mod() is newly available.
+					Browsers die het niet snappen slaan deze regels over en houden het grijze vakje. */
+				/* om de 3 een andere kleur, elk 2e vakje gedraaid */
+				background: hsl(calc(mod(var(--index), 3) * 120deg) 70% 30%);
+				rotate: calc(mod(var(--index), 2) * 10deg);
+			}
+		}
+
+		/* mod(-7, 3) is 2, dus 2 * 100px */
+		.bar {
+			width: 200px;
+			width: calc(mod(-7, 3) * 100px);
+			padding-inline: .5rem;
+			background: var(--color-bar);
+			color: white;
+		}
+	</style>
 </head>
 <body>
-  <h1>mod()</h1>
+	<main>
+		<h1>mod()</h1>
 
-  <p>mod() geeft de rest van een deling. mod(7, 3) is 1, want 7 gedeeld door 3 is 2 en dan hou je 1 over. Daarmee kun je patronen maken die zich herhalen, zonder :nth-child() of JavaScript.</p>
+		<p>mod() geeft de rest van een deling. mod(7, 3) is 1, want 7 gedeeld door 3 is 2 en dan hou je 1 over. Daarmee kun je patronen maken die zich herhalen, zonder :nth-child() of JavaScript.</p>
 
-  <p>Elk vakje heeft een --i van 0 tot 11. mod(var(--i), 3) geeft dan steeds 0, 1, 2, 0, 1, 2. Dat getal keer 120deg wordt de kleur, dus om de 3 vakjes komt dezelfde kleur terug. mod(var(--i), 2) geeft 0, 1, 0, 1, daarmee draait elk 2e vakje.</p>
+		<p>Elk vakje heeft een --index van 0 tot 11. mod(var(--index), 3) geeft dan steeds 0, 1, 2, 0, 1, 2. Dat getal keer 120deg wordt de kleur, dus om de 3 vakjes komt dezelfde kleur terug. mod(var(--index), 2) geeft 0, 1, 0, 1, daarmee draait elk 2e vakje.</p>
 
-  <pre>
-.vakjes div {
-  background: hsl(calc(mod(var(--i), 3) * 120deg) 70% 45%);
-  rotate: calc(mod(var(--i), 2) * 10deg);
+		<pre>
+.squares li {
+	background: hsl(calc(mod(var(--index), 3) * 120deg) 70% 30%);
+	rotate: calc(mod(var(--index), 2) * 10deg);
 }
-  </pre>
+		</pre>
 
-  <div class="vakjes">
-    <div style="--i: 0">0</div>
-    <div style="--i: 1">1</div>
-    <div style="--i: 2">2</div>
-    <div style="--i: 3">3</div>
-    <div style="--i: 4">4</div>
-    <div style="--i: 5">5</div>
-    <div style="--i: 6">6</div>
-    <div style="--i: 7">7</div>
-    <div style="--i: 8">8</div>
-    <div style="--i: 9">9</div>
-    <div style="--i: 10">10</div>
-    <div style="--i: 11">11</div>
-  </div>
+		<ol class="squares">
+			<li style="--index: 0">0</li>
+			<li style="--index: 1">1</li>
+			<li style="--index: 2">2</li>
+			<li style="--index: 3">3</li>
+			<li style="--index: 4">4</li>
+			<li style="--index: 5">5</li>
+			<li style="--index: 6">6</li>
+			<li style="--index: 7">7</li>
+			<li style="--index: 8">8</li>
+			<li style="--index: 9">9</li>
+			<li style="--index: 10">10</li>
+			<li style="--index: 11">11</li>
+		</ol>
 
-  <h2>verschil met rem()</h2>
+		<h2>verschil met rem()</h2>
 
-  <p>Er is ook rem() (niet de unit, de functie). Bij positieve getallen doen ze hetzelfde, maar bij negatieve getallen niet. mod() krijgt het teken van het getal waardoor je deelt, rem() het teken van het getal dat je deelt. Dus mod(-7, 3) is 2 en rem(-7, 3) is -1.</p>
+		<p>Er is ook rem() (niet de unit, de functie). Bij positieve getallen doen ze hetzelfde, maar bij negatieve getallen niet. mod() krijgt het teken van het getal waardoor je deelt, rem() het teken van het getal dat je deelt. Dus mod(-7, 3) is 2 en rem(-7, 3) is -1.</p>
 
-  <p>Deze balk is mod(-7, 3) * 100px = 200px breed:</p>
+		<p>Deze balk is mod(-7, 3) * 100px = 200px breed:</p>
 
-  <div class="balk"></div>
+		<p class="bar">200px</p>
 
-  <p><a href="index.html">terug</a></p>
+		<p><a href="index.html">terug</a></p>
+	</main>
 </body>
 </html>

@@ -3,6 +3,17 @@
 	mobile first → 48em → 64em
 	========================================================= */
 
+/* MIJN EIGEN FONT
+	Gemaakt in fonts/zelfgemaakte-font.otf. In dat bestand stond de spatie twee keer in de cmap,
+	daardoor weigerden browsers hem. De woff2 en woff hieronder zijn een gerepareerde kopie. */
+@font-face {
+	font-family: "Handmade";
+	src:
+		url("../fonts/handmade-font.woff2") format("woff2"),
+		url("../fonts/handmade-font.woff") format("woff");
+	font-display: swap;
+}
+
 /* LICHT EN DONKER
 	Elke kleur staat één keer hier, met light-dark(licht, donker).
 	color-scheme bepaalt welke van de twee de browser pakt:
@@ -25,6 +36,7 @@
 	--font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 	--font-body: system-ui, "Segoe UI", sans-serif;
 	--font-mono: Consolas, "SF Mono", monospace;
+	--font-handmade: "Handmade", var(--font-mono);
 
 	--space: 1rem;
 	--radius: .6rem;
@@ -122,6 +134,24 @@ a {
 	}
 }
 
+/* pilletjes: themaknop, onderwerpen en de labels onder een aantekening */
+:is(body > header label, .topics a, .journal footer :is(a, small)) {
+	padding: .2rem .65rem;
+	border: 1px solid var(--color-line);
+	border-radius: 99px;
+	text-decoration: none;
+}
+
+/* alles wat je kan aanklikken en een vorm heeft, komt een stukje omhoog bij hover en focus */
+:is(body > header label, .topics a, .journal footer a, main > nav a) {
+	transition: translate .2s, border-color .2s, background .2s;
+
+	&:is(:hover, :focus-visible, :has(:focus-visible)) {
+		translate: 0 -2px;
+		border-color: var(--color-leaf);
+	}
+}
+
 
 /* ---------- header van de site ---------- */
 
@@ -135,10 +165,12 @@ body > header {
 	margin-inline: auto;
 	padding: var(--space) var(--space) 0;
 
+	/* het logo in mijn eigen font */
 	> a {
-		font-family: var(--font-display);
-		font-size: 1.2rem;
-		font-weight: 600;
+		font-family: var(--font-handmade);
+		font-size: 1.4rem;
+		letter-spacing: -.22em;
+		word-spacing: .1em;
 		text-decoration: none;
 
 		/* een blaadje voor de naam */
@@ -198,16 +230,7 @@ body > header {
 
 	label {
 		position: relative;
-		padding: .2rem .65rem;
-		border: 1px solid var(--color-line);
-		border-radius: 99px;
 		cursor: pointer;
-		transition: border-color .2s, background .2s;
-
-		&:hover,
-		&:has(:focus-visible) {
-			border-color: var(--color-leaf);
-		}
 
 		&:has(:focus-visible) {
 			outline: 3px solid var(--color-accent);
@@ -537,20 +560,13 @@ aside {
 	}
 
 	footer :is(a, small) {
-		padding: .2rem .6rem;
-		border-radius: 99px;
+		border-color: transparent;
 		background: color-mix(in hsl, var(--color-leaf) 22%, transparent);
 		color: var(--color-ink);
-		text-decoration: none;
 	}
 
-	footer a {
-		transition: translate .2s;
-
-		&:is(:hover, :focus-visible) {
-			translate: 0 -2px;
-			background: color-mix(in hsl, var(--color-leaf) 40%, transparent);
-		}
+	footer a:is(:hover, :focus-visible) {
+		background: color-mix(in hsl, var(--color-leaf) 40%, transparent);
 	}
 
 	/* Progressive enhancement: scroll-driven animations werken nog niet in elke browser.
@@ -618,12 +634,6 @@ main > nav {
 		border-radius: var(--radius);
 		font-family: var(--font-display);
 		text-decoration: none;
-		transition: translate .2s, border-color .2s;
-
-		&:is(:hover, :focus-visible) {
-			translate: 0 -2px;
-			border-color: var(--color-leaf);
-		}
 
 		&:last-child:not(:first-child) {
 			text-align: end;
@@ -667,6 +677,13 @@ main > section:not(.garden, .journal) {
 	small {
 		font-size: .85rem;
 	}
+
+	/* bij de kiemplantjes laat ik mijn font als voorbeeld zien */
+	a[href="font.html"] {
+		font-family: var(--font-handmade);
+		letter-spacing: -.22em;
+		word-spacing: .1em;
+	}
 }
 
 .topics {
@@ -675,17 +692,7 @@ main > section:not(.garden, .journal) {
 	gap: .5rem;
 
 	a {
-		padding: .3rem .8rem;
-		border: 1px solid var(--color-line);
-		border-radius: 99px;
 		background: var(--color-surface);
-		text-decoration: none;
-		transition: translate .2s, border-color .2s;
-
-		&:is(:hover, :focus-visible) {
-			translate: 0 -2px;
-			border-color: var(--color-leaf);
-		}
 	}
 }
 
