@@ -1,220 +1,233 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 10 · User Experience – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 10 · User Experience – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-2">Semester 2 · Data-Driven Web</a></p>
-    <h1><span class="nummer">Sprint 10</span> User Experience</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>13 apr – 8 mei 2026</span>
-      <span>2 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/data-driven-web/user-experience">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">Break the Web en frontend performance.</p>
+	<main class="semester-2">
+		<header style="--notes: 2; --lectures: 0">
+			<p><a href="../index.html#semester-2">Semester 2 · Data-Driven Web</a></p>
+			<h1><small>Sprint 10</small> User Experience</h1>
+			<p><strong>geoogst</strong> · <time datetime="2026-04-13">13 apr</time> – <time datetime="2026-05-08">8 mei 2026</time> · 2 aantekeningen · <a href="https://programma.fdnd.nl/data-driven-web/user-experience">Sprint 10 op programma.fdnd.nl</a></p>
+			<p>Break the Web en frontend performance.</p>
+		</header>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2026-04-13-learning-journal-13-04-2026">
+			<article id="entry-2026-04-13">
+				<h3>Learning Journal 13-04-2026</h3>
+				<h4>Break The Web – Ad/Tracking/Content Blockers</h4>
 
-        <h3>Learning Journal 13-04-2026</h3>
-        <h4>Break The Web – Ad/Tracking/Content Blockers</h4>
+				<p>
+					Vandaag hebben wij met een groepje onderzocht wat er gebeurt als
+					adblockers, tracking blockers en content blockers aanstaan.
+					We hebben gekeken naar hoe websites reageren en wat er allemaal verandert.
+				</p>
 
-        <p>
-          Vandaag hebben wij met een groepje onderzocht wat er gebeurt als
-          adblockers, tracking blockers en content blockers aanstaan.
-          We hebben gekeken naar hoe websites reageren en wat er allemaal verandert.
-        </p>
+				<h4>Wat we hebben gedaan</h4>
+				<p>
+					We hebben verschillende blockers getest door ze aan en uit te zetten
+					in de browser. Ook hebben we gekeken naar populaire extensies zoals
+					uBlock Origin, AdBlock Plus en Ghostery.
+				</p>
 
-        <h4>Wat we hebben gedaan</h4>
-        <p>
-          We hebben verschillende blockers getest door ze aan en uit te zetten
-          in de browser. Ook hebben we gekeken naar populaire extensies zoals
-          uBlock Origin, AdBlock Plus en Ghostery.
-        </p>
+				<h4>Wat we zagen</h4>
+				<p>
+					Wanneer een adblocker aanstaat verdwijnen advertenties meestal volledig.
+					Ook worden tracking scripts geblokkeerd, waardoor tools zoals Google
+					Analytics minder of geen data verzamelen.
+				</p>
+				<p>
+					Soms werken delen van een website niet goed meer, zoals video's,
+					pop-ups of bepaalde functies. Dit komt omdat sommige websites
+					afhankelijk zijn van scripts die geblokkeerd worden.
+				</p>
 
-        <h4>Wat we zagen</h4>
-        <p>
-          Wanneer een adblocker aanstaat verdwijnen advertenties meestal volledig.
-          Ook worden tracking scripts geblokkeerd, waardoor tools zoals Google
-          Analytics minder of geen data verzamelen.
-        </p>
-        <p>
-          Soms werken delen van een website niet goed meer, zoals video's,
-          pop-ups of bepaalde functies. Dit komt omdat sommige websites
-          afhankelijk zijn van scripts die geblokkeerd worden.
-        </p>
+				<h4>Voordelen en nadelen</h4>
+				<ul>
+					<li>Voordelen: minder reclame, betere privacy en vaak snellere websites</li>
+					<li>Nadelen: sommige websites werken niet volledig en bedrijven krijgen minder data</li>
+				</ul>
 
-        <h4>Voordelen en nadelen</h4>
-        <ul>
-          <li>Voordelen: minder reclame, betere privacy en vaak snellere websites</li>
-          <li>Nadelen: sommige websites werken niet volledig en bedrijven krijgen minder data</li>
-        </ul>
+				<h4>Conclusie</h4>
+				<p>
+					Voor gebruikers zijn blockers handig, maar voor developers en bedrijven
+					kunnen ze problemen veroorzaken. Daarom is het belangrijk om websites
+					zo te bouwen dat de basis altijd werkt, ook als deze blockers aanstaan.
+				</p>
 
-        <h4>Conclusie</h4>
-        <p>
-          Voor gebruikers zijn blockers handig, maar voor developers en bedrijven
-          kunnen ze problemen veroorzaken. Daarom is het belangrijk om websites
-          zo te bouwen dat de basis altijd werkt, ook als deze blockers aanstaan.
-        </p>
+				<h4>Bronnen</h4>
+				<ul>
+					<li><a href="https://ublockorigin.com/" target="_blank">uBlock Origin</a></li>
+					<li><a href="https://adblockplus.org/" target="_blank">AdBlock Plus</a></li>
+					<li><a href="https://www.ghostery.com/" target="_blank">Ghostery</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/Privacy" target="_blank">MDN Web Privacy</a></li>
+					<li><a href="https://support.google.com/analytics/answer/6004245" target="_blank">Google Analytics Help</a></li>
+					<li><a href="https://brave.com/features/ad-blocking/" target="_blank">Brave Browser Ad Blocking</a></li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+				</footer>
+			</article>
 
-        <h4>Bronnen</h4>
-        <ul>
-          <li><a href="https://ublockorigin.com/" target="_blank">uBlock Origin</a></li>
-          <li><a href="https://adblockplus.org/" target="_blank">AdBlock Plus</a></li>
-          <li><a href="https://www.ghostery.com/" target="_blank">Ghostery</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Privacy" target="_blank">MDN Web Privacy</a></li>
-          <li><a href="https://support.google.com/analytics/answer/6004245" target="_blank">Google Analytics Help</a></li>
-          <li><a href="https://brave.com/features/ad-blocking/" target="_blank">Brave Browser Ad Blocking</a></li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a></p>
-      </article>
+			<article id="entry-2026-04-22">
+				<h3>Woensdag 22 april 2026</h3>
+				<h4>Checkout – Frontend performance</h4>
 
-      <article id="2026-04-22-dag">
+				<p>
+					Vandaag ging de checkout over frontend performance. Ik heb geleerd
+					dat performance niet alleen gaat over een snelle website, maar ook
+					over hoe snel de website voelt voor de gebruiker.
+				</p>
 
-        <h3>Woensdag 22 april 2026</h3>
-        <h4>Checkout – Frontend performance</h4>
+				<ul>
+					<li>
+						<strong>Assets optimaliseren:</strong>
+						Assets zijn bestanden zoals afbeeldingen, CSS, JavaScript en fonts.
+						Je kan ze optimaliseren door afbeeldingen kleiner te maken, het juiste
+						formaat te gebruiken zoals WebP, en onnodige bestanden weg te halen.
+					</li>
+					<li>
+						<strong>Build optimalisaties:</strong>
+						Dit betekent dat je code kleiner en efficiënter wordt gemaakt voordat
+						je website live gaat. Voorbeelden zijn minifying, scripts combineren
+						en bestanden cachen.
+					</li>
+					<li>
+						<strong>Delivery optimalisaties:</strong>
+						Dit gaat over hoe snel bestanden bij de gebruiker komen. Bijvoorbeeld
+						door lazy loading te gebruiken, caching aan te zetten en alleen
+						belangrijke bestanden eerst te laden.
+					</li>
+					<li>
+						<strong>CSR, SSR, SSG en CSR:</strong>
+						CSR betekent dat de browser de pagina opbouwt met JavaScript.
+						SSR betekent dat de server de HTML al maakt voordat de gebruiker het
+						ziet. SSG betekent dat pagina's vooraf worden opgebouwd. Ik snap nog
+						niet alles hiervan, maar ik begrijp wel dat het invloed heeft op snelheid.
+					</li>
+					<li>
+						<strong>LCP, INP en CLS:</strong>
+						LCP gaat over hoe snel het grootste zichtbare onderdeel laadt.
+						INP gaat over hoe snel de website reageert op interactie.
+						CLS gaat over hoeveel de layout onverwacht verschuift.
+					</li>
+					<li>
+						<strong>Layout shift:</strong>
+						Een layout shift is wanneer onderdelen op de pagina ineens verschuiven.
+						Dit kan je voorkomen door afbeeldingen altijd een width en height
+						mee te geven.
+					</li>
+					<li>
+						<strong>Performance optimalisatie:</strong>
+						Ik zou bijvoorbeeld afbeeldingen kleiner maken, lazy loading gebruiken
+						en onnodige JavaScript verwijderen.
+					</li>
+					<li>
+						<strong>Render tree:</strong>
+						De render tree is wat de browser gebruikt om te bepalen wat zichtbaar
+						moet zijn op de pagina. HTML en CSS worden daarbij gecombineerd.
+					</li>
+					<li>
+						<strong>Andere formaten in Directus:</strong>
+						In Directus kan je afbeeldingen vaak in een ander formaat of andere
+						grootte ophalen door parameters aan de URL toe te voegen.
+					</li>
+					<li>
+						<strong>Afbeelding kleiner maken in Directus:</strong>
+						Je kan een afbeelding kleiner maken door bijvoorbeeld een width of
+						height parameter mee te geven.
+					</li>
+					<li>
+						<strong>HTML attribuut voor loading:</strong>
+						Op een afbeelding kan je <code>loading="lazy"</code> zetten.
+					</li>
+					<li>
+						<strong>Lazy loading:</strong>
+						Lazy loading betekent dat een afbeelding pas wordt geladen als die
+						bijna in beeld komt.
+					</li>
+					<li>
+						<strong>Fetchpriority:</strong>
+						Met <code>fetchpriority</code> kan je aangeven hoe belangrijk een
+						bestand is om snel te laden. Bijvoorbeeld bij een belangrijke
+						hero-afbeelding.
+					</li>
+					<li>
+						<strong>Meer weten over impact:</strong>
+						Ik kan performance testen met Lighthouse, DevTools en PageSpeed Insights.
+					</li>
+					<li>
+						<strong>Normal delay:</strong>
+						Een korte delay kan goed zijn als iets even moet laden. Maar als het
+						te lang duurt, moet je een loader tonen zodat de gebruiker weet dat
+						het systeem bezig is.
+					</li>
+					<li>
+						<strong>Ease-out animatie:</strong>
+						Ease-out gebruik je als iets snel moet starten en rustig moet eindigen.
+						Dat voelt natuurlijker voor de gebruiker.
+					</li>
+					<li>
+						<strong>Ease-in animatie:</strong>
+						Ease-in gebruik je als iets rustig moet starten en daarna sneller
+						mag bewegen. Dit kan helpen om een animatie minder plotseling te
+						laten voelen.
+					</li>
+				</ul>
 
-        <p>
-          Vandaag ging de checkout over frontend performance. Ik heb geleerd
-          dat performance niet alleen gaat over een snelle website, maar ook
-          over hoe snel de website voelt voor de gebruiker.
-        </p>
+				<h4>3 vragen voor code/design review</h4>
+				<ol>
+					<li>Gebruik ik <code>loading="lazy"</code> op de juiste afbeeldingen?</li>
+					<li>Zijn mijn afbeeldingen goed geoptimaliseerd qua formaat en bestandsgrootte?</li>
+					<li>Kan mijn JavaScript nog kleiner of netter worden geschreven?</li>
+				</ol>
 
-        <ul>
-          <li>
-            <strong>Assets optimaliseren:</strong>
-            Assets zijn bestanden zoals afbeeldingen, CSS, JavaScript en fonts.
-            Je kan ze optimaliseren door afbeeldingen kleiner te maken, het juiste
-            formaat te gebruiken zoals WebP, en onnodige bestanden weg te halen.
-          </li>
-          <li>
-            <strong>Build optimalisaties:</strong>
-            Dit betekent dat je code kleiner en efficiënter wordt gemaakt voordat
-            je website live gaat. Voorbeelden zijn minifying, scripts combineren
-            en bestanden cachen.
-          </li>
-          <li>
-            <strong>Delivery optimalisaties:</strong>
-            Dit gaat over hoe snel bestanden bij de gebruiker komen. Bijvoorbeeld
-            door lazy loading te gebruiken, caching aan te zetten en alleen
-            belangrijke bestanden eerst te laden.
-          </li>
-          <li>
-            <strong>CSR, SSR, SSG en CSR:</strong>
-            CSR betekent dat de browser de pagina opbouwt met JavaScript.
-            SSR betekent dat de server de HTML al maakt voordat de gebruiker het
-            ziet. SSG betekent dat pagina's vooraf worden opgebouwd. Ik snap nog
-            niet alles hiervan, maar ik begrijp wel dat het invloed heeft op snelheid.
-          </li>
-          <li>
-            <strong>LCP, INP en CLS:</strong>
-            LCP gaat over hoe snel het grootste zichtbare onderdeel laadt.
-            INP gaat over hoe snel de website reageert op interactie.
-            CLS gaat over hoeveel de layout onverwacht verschuift.
-          </li>
-          <li>
-            <strong>Layout shift:</strong>
-            Een layout shift is wanneer onderdelen op de pagina ineens verschuiven.
-            Dit kan je voorkomen door afbeeldingen altijd een width en height
-            mee te geven.
-          </li>
-          <li>
-            <strong>Performance optimalisatie:</strong>
-            Ik zou bijvoorbeeld afbeeldingen kleiner maken, lazy loading gebruiken
-            en onnodige JavaScript verwijderen.
-          </li>
-          <li>
-            <strong>Render tree:</strong>
-            De render tree is wat de browser gebruikt om te bepalen wat zichtbaar
-            moet zijn op de pagina. HTML en CSS worden daarbij gecombineerd.
-          </li>
-          <li>
-            <strong>Andere formaten in Directus:</strong>
-            In Directus kan je afbeeldingen vaak in een ander formaat of andere
-            grootte ophalen door parameters aan de URL toe te voegen.
-          </li>
-          <li>
-            <strong>Afbeelding kleiner maken in Directus:</strong>
-            Je kan een afbeelding kleiner maken door bijvoorbeeld een width of
-            height parameter mee te geven.
-          </li>
-          <li>
-            <strong>HTML attribuut voor loading:</strong>
-            Op een afbeelding kan je <code>loading="lazy"</code> zetten.
-          </li>
-          <li>
-            <strong>Lazy loading:</strong>
-            Lazy loading betekent dat een afbeelding pas wordt geladen als die
-            bijna in beeld komt.
-          </li>
-          <li>
-            <strong>Fetchpriority:</strong>
-            Met <code>fetchpriority</code> kan je aangeven hoe belangrijk een
-            bestand is om snel te laden. Bijvoorbeeld bij een belangrijke
-            hero-afbeelding.
-          </li>
-          <li>
-            <strong>Meer weten over impact:</strong>
-            Ik kan performance testen met Lighthouse, DevTools en PageSpeed Insights.
-          </li>
-          <li>
-            <strong>Normal delay:</strong>
-            Een korte delay kan goed zijn als iets even moet laden. Maar als het
-            te lang duurt, moet je een loader tonen zodat de gebruiker weet dat
-            het systeem bezig is.
-          </li>
-          <li>
-            <strong>Ease-out animatie:</strong>
-            Ease-out gebruik je als iets snel moet starten en rustig moet eindigen.
-            Dat voelt natuurlijker voor de gebruiker.
-          </li>
-          <li>
-            <strong>Ease-in animatie:</strong>
-            Ease-in gebruik je als iets rustig moet starten en daarna sneller
-            mag bewegen. Dit kan helpen om een animatie minder plotseling te
-            laten voelen.
-          </li>
-        </ul>
+				<p>Tijdens deze les is ook een foto gemaakt van het checkout-scherm.</p>
+				<footer>
+					<a href="../topics.html#performance">Performance</a>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#css">CSS & layout</a>
+				</footer>
+			</article>
+		</section>
 
-        <h4>3 vragen voor code/design review</h4>
-        <ol>
-          <li>Gebruik ik <code>loading="lazy"</code> op de juiste afbeeldingen?</li>
-          <li>Zijn mijn afbeeldingen goed geoptimaliseerd qua formaat en bestandsgrootte?</li>
-          <li>Kan mijn JavaScript nog kleiner of netter worden geschreven?</li>
-        </ol>
+		<nav>
+			<a href="../semester-2/sprint-09-the-web-is-for-everyone.html"><small>vorige</small> Sprint 9 · The Web is for Everyone</a>
+			<a href="../semester-2/sprint-11-pleasurable-ui.html"><small>volgende</small> Sprint 11 · Pleasurable UI</a>
+		</nav>
+	</main>
 
-        <p>Tijdens deze les is ook een foto gemaakt van het checkout-scherm.</p>
-        <p class="tags"><a href="../onderwerpen.html#performance">Performance</a><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#css">CSS & layout</a></p>
-      </article>
-
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-2/sprint-09-the-web-is-for-everyone.html"><span>vorige</span> Sprint 9 · The Web is for Everyone</a>
-      <a class="volgende" href="../semester-2/sprint-11-pleasurable-ui.html"><span>volgende</span> Sprint 11 · Pleasurable UI</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

@@ -1,149 +1,173 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 3 · All Human – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 3 · All Human – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
-    <h1><span class="nummer">Sprint 3</span> All Human</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>13 okt – 31 okt 2025</span>
-      <span>9 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/static-web/all-human">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">Toegankelijkheid: WCAG-audit, kleurcontrast en de #NoMouse challenge.</p>
+	<main class="semester-1">
+		<header style="--notes: 9; --lectures: 1">
+			<p><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
+			<h1><small>Sprint 3</small> All Human</h1>
+			<p><strong>geoogst</strong> · <time datetime="2025-10-13">13 okt</time> – <time datetime="2025-10-31">31 okt 2025</time> · 9 aantekeningen · <a href="https://programma.fdnd.nl/static-web/all-human">Sprint 3 op programma.fdnd.nl</a></p>
+			<p>Toegankelijkheid: WCAG-audit, kleurcontrast en de #NoMouse challenge.</p>
+		</header>
 
-    <aside class="colleges" aria-labelledby="wlw-kop">
-      <h2 id="wlw-kop">We Love Web in deze sprint</h2>
-      <ul>
-        <li><a href="../we love web.html#vassilis">Vassilis</a> <span>17 oktober</span></li>
-      </ul>
-    </aside>
+		<aside>
+			<h2>We Love Web in deze sprint</h2>
+			<ul>
+				<li><a href="../we-love-web.html#lecture-vassilis">Vassilis</a> <small><time datetime="2025-10-17">17 oktober</time></small></li>
+			</ul>
+		</aside>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2025-10-13-dag">
+			<article id="entry-2025-10-13">
+				<h3>Maandag 13 oktober 2025</h3>
+				<ul>
+					<li>Start sprint.</li>
+					<li>Workshop toegankelijkheid.</li>
+					<li>Coachgesprek leerdoelen.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#reflection">Reflectie & zelftests</a>
+				</footer>
+			</article>
 
-        <h3>Maandag 13 oktober 2025</h3>
-        <ul>
-          <li>Start sprint.</li>
-          <li>Workshop toegankelijkheid.</li>
-          <li>Coachgesprek leerdoelen.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#reflectie">Reflectie & zelftests</a></p>
-      </article>
+			<article id="entry-2025-10-14">
+				<h3>Dinsdag 14 oktober 2025</h3>
+				<ul>
+					<li>Kleur contrast challenge.</li>
+					<li>WCAG-audit verder uitgewerkt.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+				</footer>
+			</article>
 
-      <article id="2025-10-14-dag">
+			<article id="entry-2025-10-15">
+				<h3>Woensdag 15 oktober 2025</h3>
+				<ul>
+					<li>Presentaties WCAG-audit.</li>
+					<li>Workshop nette HTML.</li>
+					<li>Coachgesprek.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+				</footer>
+			</article>
 
-        <h3>Dinsdag 14 oktober 2025</h3>
-        <ul>
-          <li>Kleur contrast challenge.</li>
-          <li>WCAG-audit verder uitgewerkt.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a></p>
-      </article>
+			<article id="entry-2025-10-16">
+				<h3>Donderdag 16 oktober 2025</h3>
+				<ul>
+					<li>Kleine HTML-aanpassingen gedaan.</li>
+					<li>Website gecontroleerd op toegankelijkheid.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+				</footer>
+			</article>
 
-      <article id="2025-10-15-dag">
+			<article id="entry-2025-10-17">
+				<h3>Vrijdag 17 oktober 2025</h3>
+				<ul>
+					<li>Code designreview over toegankelijkheid.</li>
+					<li>Lezing Inclusive Design.</li>
+					<li>Tribe-activiteit besproken.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
 
-        <h3>Woensdag 15 oktober 2025</h3>
-        <ul>
-          <li>Presentaties WCAG-audit.</li>
-          <li>Workshop nette HTML.</li>
-          <li>Coachgesprek.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#html">HTML & formulieren</a></p>
-      </article>
+			<article id="entry-2025-10-27">
+				<h3>Maandag 27 oktober 2025</h3>
+				<ul>
+					<li>Workshop kleur contrast.</li>
+					<li>Tools geleerd zoals Lighthouse en contrast checkers.</li>
+					<li>Coachgesprek.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#performance">Performance</a>
+				</footer>
+			</article>
 
-      <article id="2025-10-16-dag">
+			<article id="entry-2025-10-28">
+				<h3>Dinsdag 28 oktober 2025</h3>
+				<ul>
+					<li>Laatst sprint details uitgewerkt.</li>
+					<li>Kleur- en contrastfeedback gevraagd.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+				</footer>
+			</article>
 
-        <h3>Donderdag 16 oktober 2025</h3>
-        <ul>
-          <li>Kleine HTML-aanpassingen gedaan.</li>
-          <li>Website gecontroleerd op toegankelijkheid.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#html">HTML & formulieren</a></p>
-      </article>
+			<article id="entry-2025-10-29">
+				<h3>Woensdag 29 oktober 2025</h3>
+				<ul>
+					<li>Wrap-up sprint 3.</li>
+					<li>#NoMouse challenge gedaan.</li>
+					<li>Focus-states verbeterd.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+				</footer>
+			</article>
 
-      <article id="2025-10-17-dag">
+			<article id="entry-2025-10-30">
+				<h3>Donderdag 30 oktober 2025</h3>
+				<ul>
+					<li>Sprint review met opdrachtgever.</li>
+					<li>Feedback over visuele hiërarchie.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+				</footer>
+			</article>
+		</section>
 
-        <h3>Vrijdag 17 oktober 2025</h3>
-        <ul>
-          <li>Code designreview over toegankelijkheid.</li>
-          <li>Lezing Inclusive Design.</li>
-          <li>Tribe-activiteit besproken.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
+		<nav>
+			<a href="../semester-1/sprint-02-the-client.html"><small>vorige</small> Sprint 2 · The Client</a>
+			<a href="../semester-1/sprint-04-look-and-feel.html"><small>volgende</small> Sprint 4 · Look and Feel</a>
+		</nav>
+	</main>
 
-      <article id="2025-10-27-dag">
-
-        <h3>Maandag 27 oktober 2025</h3>
-        <ul>
-          <li>Workshop kleur contrast.</li>
-          <li>Tools geleerd zoals Lighthouse en contrast checkers.</li>
-          <li>Coachgesprek.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#performance">Performance</a></p>
-      </article>
-
-      <article id="2025-10-28-dag">
-
-        <h3>Dinsdag 28 oktober 2025</h3>
-        <ul>
-          <li>Laatst sprint details uitgewerkt.</li>
-          <li>Kleur- en contrastfeedback gevraagd.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a></p>
-      </article>
-
-      <article id="2025-10-29-dag">
-
-        <h3>Woensdag 29 oktober 2025</h3>
-        <ul>
-          <li>Wrap-up sprint 3.</li>
-          <li>#NoMouse challenge gedaan.</li>
-          <li>Focus-states verbeterd.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a></p>
-      </article>
-
-      <article id="2025-10-30-dag">
-
-        <h3>Donderdag 30 oktober 2025</h3>
-        <ul>
-          <li>Sprint review met opdrachtgever.</li>
-          <li>Feedback over visuele hiërarchie.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a></p>
-      </article>
-
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-1/sprint-02-the-client.html"><span>vorige</span> Sprint 2 · The Client</a>
-      <a class="volgende" href="../semester-1/sprint-04-look-and-feel.html"><span>volgende</span> Sprint 4 · Look and Feel</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

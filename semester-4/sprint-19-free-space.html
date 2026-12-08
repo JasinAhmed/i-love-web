@@ -1,44 +1,57 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 19 · Free Space – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 19 · Free Space – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-4">Semester 4 · Meesterproef</a></p>
-    <h1><span class="nummer">Sprint 19</span> Free Space</h1>
-    <p class="meta">
-      <span class="status zaadje">nog te zaaien</span>
-      <span>1 feb – 2 apr 2027</span>
-      <span>0 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/meesterproef/free-space">sprint op programma.fdnd.nl</a>
-    </p>
+	<main class="semester-4">
+		<header style="--notes: 0; --lectures: 0">
+			<p><a href="../index.html#semester-4">Semester 4 · Meesterproef</a></p>
+			<h1><small>Sprint 19</small> Free Space</h1>
+			<p><strong>nog te zaaien</strong> · <time datetime="2027-02-01">1 feb</time> – <time datetime="2027-04-02">2 apr 2027</time> · 0 aantekeningen · <a href="https://programma.fdnd.nl/meesterproef/free-space">Sprint 19 op programma.fdnd.nl</a></p>
+		</header>
 
-    <h2 class="sectie">Daily journal</h2>
-    <p class="leeg">Deze sprint moet nog beginnen. Hier komt straks mijn daily journal.</p>
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-3/sprint-18-release-candidate.html"><span>vorige</span> Sprint 18 · Release Candidate</a>
-      <a class="volgende" href="../semester-4/sprint-20-final-sprint.html"><span>volgende</span> Sprint 20 · Final Sprint</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+			<p>Deze sprint moet nog beginnen. Hier komt straks mijn daily journal.</p>
+		</section>
+
+		<nav>
+			<a href="../semester-3/sprint-18-release-candidate.html"><small>vorige</small> Sprint 18 · Release Candidate</a>
+			<a href="../semester-4/sprint-20-final-sprint.html"><small>volgende</small> Sprint 20 · Final Sprint</a>
+		</nav>
+	</main>
+
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

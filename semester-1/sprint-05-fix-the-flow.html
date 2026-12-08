@@ -1,262 +1,287 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 5 · Fix the Flow – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 5 · Fix the Flow – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
-    <h1><span class="nummer">Sprint 5</span> Fix the Flow</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>1 dec – 19 dec 2025</span>
-      <span>6 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/static-web/fix-the-flow">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">UI events, een user test en navigeren met duidelijke labels.</p>
+	<main class="semester-1">
+		<header style="--notes: 6; --lectures: 1">
+			<p><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
+			<h1><small>Sprint 5</small> Fix the Flow</h1>
+			<p><strong>geoogst</strong> · <time datetime="2025-12-01">1 dec</time> – <time datetime="2025-12-19">19 dec 2025</time> · 6 aantekeningen · <a href="https://programma.fdnd.nl/static-web/fix-the-flow">Sprint 5 op programma.fdnd.nl</a></p>
+			<p>UI events, een user test en navigeren met duidelijke labels.</p>
+		</header>
 
-    <aside class="colleges" aria-labelledby="wlw-kop">
-      <h2 id="wlw-kop">We Love Web in deze sprint</h2>
-      <ul>
-        <li><a href="../we love web.html#brian-bors">Brian Bors (Digitale Toegankelijkheid)</a> <span>12 december</span></li>
-      </ul>
-    </aside>
+		<aside>
+			<h2>We Love Web in deze sprint</h2>
+			<ul>
+				<li><a href="../we-love-web.html#lecture-brian-bors">Brian Bors (Digitale Toegankelijkheid)</a> <small><time datetime="2025-12-12">12 december</time></small></li>
+			</ul>
+		</aside>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2025-12-01-dag">
+			<article id="entry-2025-12-01">
+				<h3>Maandag 1 december 2025</h3>
+				<h4>Daily Checkout</h4>
+				<ul>
+					<li>
+						<strong>Drie leervragen op basis van de stof van vandaag:</strong>
+						<ol>
+							<li>Hoe kan ik JavaScript-interacties beter structureren met het 3-stappenplan?</li>
+							<li>Hoe weet ik wanneer ik welke DOM-selector moet gebruiken?</li>
+							<li>Hoe kan ik fouten sneller vinden en oplossen met de console?</li>
+						</ol>
+					</li>
+					<li>
+						<strong>Welke JS-begrippen moet ik nog oefenen?</strong>
+						<ul>
+							<li><code>event.target</code> en event bubbling</li>
+							<li>Verschil tussen <code>querySelector</code> en <code>querySelectorAll</code></li>
+							<li>Functies met parameters binnen event listeners</li>
+						</ul>
+						Deze ga ik verder oefenen in de JS Fundamentals deeltaak.
+					</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#data">Data & server</a>
+				</footer>
+			</article>
 
-        <h3>Maandag 1 december 2025</h3>
-        <h4>Daily Checkout</h4>
-        <ul>
-          <li>
-            <strong>Drie leervragen op basis van de stof van vandaag:</strong>
-            <ol>
-              <li>Hoe kan ik JavaScript-interacties beter structureren met het 3-stappenplan?</li>
-              <li>Hoe weet ik wanneer ik welke DOM-selector moet gebruiken?</li>
-              <li>Hoe kan ik fouten sneller vinden en oplossen met de console?</li>
-            </ol>
-          </li>
-          <li>
-            <strong>Welke JS-begrippen moet ik nog oefenen?</strong>
-            <ul>
-              <li><code>event.target</code> en event bubbling</li>
-              <li>Verschil tussen <code>querySelector</code> en <code>querySelectorAll</code></li>
-              <li>Functies met parameters binnen event listeners</li>
-            </ul>
-            Deze ga ik verder oefenen in de JS Fundamentals deeltaak.
-          </li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#data">Data & server</a></p>
-      </article>
+			<article id="entry-2025-12-03">
+				<h3>Woensdag 3 december 2025</h3>
+				<h4>Daily Checkout</h4>
+				<ul>
+					<li>
+						De workshop bestond uit drie opdrachten: de Console, het 3-stappenplan,
+						en van Comments naar Code. Ik heb opdracht 3 bijna af: mijn
+						hamburgermenu werkt via het 3-stappenplan (selecteren → event → actie).
+						Ik moet alleen nog testen of alles correct opent op mobiel.
+					</li>
+					<li>
+						Bij de JS Fundamentals-deeltaak heb ik geleerd hoe DOM-selecties werken,
+						hoe een eventListener en callbackfunctie samenwerken, en hoe
+						<code>classList.toggle</code> zorgt voor interactie zoals een menu dat
+						open- en dichtklapt.
+					</li>
+					<li>
+						DoD toegevoegd: "Je hebt aan de hand van een user story en wireflow
+						een interactie ontworpen." Gelinkt in Portflow met screenshots van
+						user story, wireflow en breakdown.
+					</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+				</footer>
+			</article>
 
-      <article id="2025-12-03-dag">
+			<article id="entry-2025-12-08">
+				<h3>Maandag 8 december 2025</h3>
+				<h4>Daily Checkout – UI Events</h4>
+				<ul>
+					<li>
+						Vandaag heb ik uitleg gekregen over UI-events en hoe gebruikersinteractie
+						werkt in JavaScript. We hebben gekeken naar events zoals
+						<code>click</code>, <code>input</code> en <code>change</code>,
+						en hoe deze worden gekoppeld met <code>addEventListener</code>.
+					</li>
+					<li>
+						Ik heb geleerd dat een interactie altijd volgens een vast patroon werkt:
+						<strong>element selecteren → event luisteren → actie uitvoeren</strong>.
+						Dit 3-stappenplan helpt mij om mijn JavaScript overzichtelijk en logisch
+						op te bouwen.
+					</li>
+					<li>
+						In de checkout heb ik nagedacht over welke UI-events ik kan toepassen
+						in de opdracht voor de opdrachtgever, zoals het openen en sluiten van
+						een menu en het geven van visuele feedback na een klik.
+					</li>
+					<li>
+						Ik heb hiervoor een eerste user story bedacht:<br>
+						<em>"Als gebruiker wil ik duidelijke feedback krijgen wanneer ik op
+						een element klik, zodat ik begrijp wat er gebeurt op de website."</em>
+					</li>
+					<li>
+						Tijdens deze les is een foto gemaakt van het checkout-scherm ter
+						documentatie voor mijn Learning Journal.
+					</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+				</footer>
+			</article>
 
-        <h3>Woensdag 3 december 2025</h3>
-        <h4>Daily Checkout</h4>
-        <ul>
-          <li>
-            De workshop bestond uit drie opdrachten: de Console, het 3-stappenplan,
-            en van Comments naar Code. Ik heb opdracht 3 bijna af: mijn
-            hamburgermenu werkt via het 3-stappenplan (selecteren → event → actie).
-            Ik moet alleen nog testen of alles correct opent op mobiel.
-          </li>
-          <li>
-            Bij de JS Fundamentals-deeltaak heb ik geleerd hoe DOM-selecties werken,
-            hoe een eventListener en callbackfunctie samenwerken, en hoe
-            <code>classList.toggle</code> zorgt voor interactie zoals een menu dat
-            open- en dichtklapt.
-          </li>
-          <li>
-            DoD toegevoegd: "Je hebt aan de hand van een user story en wireflow
-            een interactie ontworpen." Gelinkt in Portflow met screenshots van
-            user story, wireflow en breakdown.
-          </li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a></p>
-      </article>
+			<article id="entry-2025-12-10">
+				<h3>Woensdag 10 december 2025</h3>
+				<h4>Daily Checkout</h4>
+				<ul>
+					<li>
+						<strong>Iets wat ik nog niet wist:</strong>
+						<ul>
+							<li>
+								<strong>HTML:</strong><br>
+								Ik wist nog niet dat semantische elementen zoals
+								<code>button</code> automatisch betere toegankelijkheid bieden
+								dan een <code>div</code> met een click-event.
+							</li>
+							<li>
+								<strong>CSS:</strong><br>
+								Ik heb geleerd dat <code>:focus-visible</code> beter is dan
+								<code>:focus</code>, omdat het alleen zichtbaar wordt bij
+								toetsenbordgebruik.
+							</li>
+							<li>
+								<strong>JavaScript:</strong><br>
+								Ik snap nu beter hoe <code>event.target</code> werkt en waarom
+								dit belangrijk is bij meerdere interactieve elementen.
+							</li>
+						</ul>
+					</li>
+					<li>
+						<strong>Wat ga ik voor vrijdag nog toevoegen?</strong><br>
+						Ik ga mijn interactie uitbreiden met duidelijke states (open/gesloten)
+						en controleren of alles logisch werkt zonder muis.
+					</li>
+					<li>
+						<strong>Wat ga ik vrijdag testen?</strong><br>
+						Ik ga testen of gebruikers zonder uitleg begrijpen wat ze kunnen doen
+						en of mijn interactie intuïtief genoeg is.
+					</li>
+					<li>
+						<strong>Favoriete browser:</strong><br>
+						Mijn favoriete browser is Chrome vanwege de DevTools. Ik ga Firefox
+						vaker gebruiken om verschillen tussen browsers te testen.
+					</li>
+					<li>
+						<strong>Doordenker:</strong><br>
+						Meerdere browsers zijn goed voor eindgebruikers omdat dit innovatie
+						stimuleert, voorkomt dat één partij het web bepaalt en zorgt voor
+						betere toegankelijkheid.
+					</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+				</footer>
+			</article>
 
-      <article id="2025-12-08-dag">
+			<article id="entry-2025-12-12">
+				<h3>Vrijdag 12 december 2025</h3>
+				<h4>Daily Checkout – User Test (Sprint 5)</h4>
+				<ul>
+					<li>
+						<strong>Hoe ging het testen met een testpersoon?</strong><br>
+						Het lukte goed om de testpersoon hardop te laten denken. Ik heb
+						geprobeerd zo min mogelijk in te grijpen en geen sturende vragen te
+						stellen. Hierdoor kreeg ik eerlijkere feedback.
+					</li>
+					<li>
+						<strong>Wat ging goed en wat kan beter?</strong><br>
+						Wat goed ging, was dat de gebruiker de hoofdfunctie snel begreep.
+						Wat ik volgende keer beter wil doen, is vooraf duidelijkere instructies
+						geven en mezelf nog meer op de achtergrond houden.
+					</li>
+					<li>
+						<strong>Hoe ging de tweede user test?</strong><br>
+						De tweede test liet zien dat mijn aanpassingen effect hadden:
+						de interactie was duidelijker en zorgde voor minder verwarring.
+						Er kwamen nog kleine verbeterpunten uit, zoals betere labels en
+						visuele feedback.
+					</li>
+					<li>
+						<strong>Verbeterpunten voor volgende week:</strong>
+						<ul>
+							<li>Duidelijkere feedback na een klik</li>
+							<li>Beter zichtbare focus-states</li>
+							<li>Consistentere benaming van knoppen</li>
+						</ul>
+					</li>
+				</ul>
 
-        <h3>Maandag 8 december 2025</h3>
-        <h4>Daily Checkout – UI Events</h4>
-        <ul>
-          <li>
-            Vandaag heb ik uitleg gekregen over UI-events en hoe gebruikersinteractie
-            werkt in JavaScript. We hebben gekeken naar events zoals
-            <code>click</code>, <code>input</code> en <code>change</code>,
-            en hoe deze worden gekoppeld met <code>addEventListener</code>.
-          </li>
-          <li>
-            Ik heb geleerd dat een interactie altijd volgens een vast patroon werkt:
-            <strong>element selecteren → event luisteren → actie uitvoeren</strong>.
-            Dit 3-stappenplan helpt mij om mijn JavaScript overzichtelijk en logisch
-            op te bouwen.
-          </li>
-          <li>
-            In de checkout heb ik nagedacht over welke UI-events ik kan toepassen
-            in de opdracht voor de opdrachtgever, zoals het openen en sluiten van
-            een menu en het geven van visuele feedback na een klik.
-          </li>
-          <li>
-            Ik heb hiervoor een eerste user story bedacht:<br>
-            <em>"Als gebruiker wil ik duidelijke feedback krijgen wanneer ik op
-            een element klik, zodat ik begrijp wat er gebeurt op de website."</em>
-          </li>
-          <li>
-            Tijdens deze les is een foto gemaakt van het checkout-scherm ter
-            documentatie voor mijn Learning Journal.
-          </li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#html">HTML & formulieren</a><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a></p>
-      </article>
+				<p>
+					Mijn werk voor de user test heb ik toegevoegd aan Portflow met de titel:<br>
+					<em>"Sprint 5 – Je hebt aan de hand van een testplan een user test gedaan,
+					de testresultaten gebruikt voor een nieuwe versie, en opnieuw getest."</em>
+				</p>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+					<a href="../topics.html#javascript">JavaScript</a>
+				</footer>
+			</article>
 
-      <article id="2025-12-10-dag">
+			<article id="entry-2025-12-15">
+				<h3>Maandag 15 december 2025</h3>
+				<h4>Learning Journal – Navigeren / Labels</h4>
+				<ul>
+					<li>
+						In de les kregen we de opdracht:
+						<strong>"Beantwoord deze vragen in je Learning Journal."</strong>
+					</li>
+					<li>
+						Ik heb drie studievraag genoteerd over navigeren en labels.
+						Dit zijn moeilijke proefwerkvragen die ik na vandaag moet kunnen beantwoorden.
+					</li>
+					<li>
+						Ik heb gereflecteerd op de opdracht <em>Opdracht User test bespreken</em>
+						en de feedback verwerkt in de issues van ons project.
+					</li>
+					<li>
+						We hebben vooruitgekeken naar woensdag: tijdens de wrap-up gaan we de
+						laatste sprint review voorbereiden, de retrospect voorbereiden en de
+						code-demo's voor vrijdag (PARTY) klaarzetten –
+						<strong>ook als je dinsdag de sprint review hebt</strong>.
+					</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
+		</section>
 
-        <h3>Woensdag 10 december 2025</h3>
-        <h4>Daily Checkout</h4>
-        <ul>
-          <li>
-            <strong>Iets wat ik nog niet wist:</strong>
-            <ul>
-              <li>
-                <strong>HTML:</strong><br>
-                Ik wist nog niet dat semantische elementen zoals
-                <code>button</code> automatisch betere toegankelijkheid bieden
-                dan een <code>div</code> met een click-event.
-              </li>
-              <li>
-                <strong>CSS:</strong><br>
-                Ik heb geleerd dat <code>:focus-visible</code> beter is dan
-                <code>:focus</code>, omdat het alleen zichtbaar wordt bij
-                toetsenbordgebruik.
-              </li>
-              <li>
-                <strong>JavaScript:</strong><br>
-                Ik snap nu beter hoe <code>event.target</code> werkt en waarom
-                dit belangrijk is bij meerdere interactieve elementen.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>Wat ga ik voor vrijdag nog toevoegen?</strong><br>
-            Ik ga mijn interactie uitbreiden met duidelijke states (open/gesloten)
-            en controleren of alles logisch werkt zonder muis.
-          </li>
-          <li>
-            <strong>Wat ga ik vrijdag testen?</strong><br>
-            Ik ga testen of gebruikers zonder uitleg begrijpen wat ze kunnen doen
-            en of mijn interactie intuïtief genoeg is.
-          </li>
-          <li>
-            <strong>Favoriete browser:</strong><br>
-            Mijn favoriete browser is Chrome vanwege de DevTools. Ik ga Firefox
-            vaker gebruiken om verschillen tussen browsers te testen.
-          </li>
-          <li>
-            <strong>Doordenker:</strong><br>
-            Meerdere browsers zijn goed voor eindgebruikers omdat dit innovatie
-            stimuleert, voorkomt dat één partij het web bepaalt en zorgt voor
-            betere toegankelijkheid.
-          </li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#html">HTML & formulieren</a></p>
-      </article>
+		<nav>
+			<a href="../semester-1/sprint-04-look-and-feel.html"><small>vorige</small> Sprint 4 · Look and Feel</a>
+			<a href="../semester-1/sprint-06-the-startup.html"><small>volgende</small> Sprint 6 · The Startup</a>
+		</nav>
+	</main>
 
-      <article id="2025-12-12-dag">
-
-        <h3>Vrijdag 12 december 2025</h3>
-        <h4>Daily Checkout – User Test (Sprint 5)</h4>
-        <ul>
-          <li>
-            <strong>Hoe ging het testen met een testpersoon?</strong><br>
-            Het lukte goed om de testpersoon hardop te laten denken. Ik heb
-            geprobeerd zo min mogelijk in te grijpen en geen sturende vragen te
-            stellen. Hierdoor kreeg ik eerlijkere feedback.
-          </li>
-          <li>
-            <strong>Wat ging goed en wat kan beter?</strong><br>
-            Wat goed ging, was dat de gebruiker de hoofdfunctie snel begreep.
-            Wat ik volgende keer beter wil doen, is vooraf duidelijkere instructies
-            geven en mezelf nog meer op de achtergrond houden.
-          </li>
-          <li>
-            <strong>Hoe ging de tweede user test?</strong><br>
-            De tweede test liet zien dat mijn aanpassingen effect hadden:
-            de interactie was duidelijker en zorgde voor minder verwarring.
-            Er kwamen nog kleine verbeterpunten uit, zoals betere labels en
-            visuele feedback.
-          </li>
-          <li>
-            <strong>Verbeterpunten voor volgende week:</strong>
-            <ul>
-              <li>Duidelijkere feedback na een klik</li>
-              <li>Beter zichtbare focus-states</li>
-              <li>Consistentere benaming van knoppen</li>
-            </ul>
-          </li>
-        </ul>
-
-        <p>
-          Mijn werk voor de user test heb ik toegevoegd aan Portflow met de titel:<br>
-          <em>"Sprint 5 – Je hebt aan de hand van een testplan een user test gedaan,
-          de testresultaten gebruikt voor een nieuwe versie, en opnieuw getest."</em>
-        </p>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a><a href="../onderwerpen.html#html">HTML & formulieren</a><a href="../onderwerpen.html#javascript">JavaScript</a></p>
-      </article>
-
-      <article id="2025-12-15-dag">
-
-        <h3>Maandag 15 december 2025</h3>
-        <h4>Learning Journal – Navigeren / Labels</h4>
-        <ul>
-          <li>
-            In de les kregen we de opdracht:
-            <strong>"Beantwoord deze vragen in je Learning Journal."</strong>
-          </li>
-          <li>
-            Ik heb drie studievraag genoteerd over navigeren en labels.
-            Dit zijn moeilijke proefwerkvragen die ik na vandaag moet kunnen beantwoorden.
-          </li>
-          <li>
-            Ik heb gereflecteerd op de opdracht <em>Opdracht User test bespreken</em>
-            en de feedback verwerkt in de issues van ons project.
-          </li>
-          <li>
-            We hebben vooruitgekeken naar woensdag: tijdens de wrap-up gaan we de
-            laatste sprint review voorbereiden, de retrospect voorbereiden en de
-            code-demo's voor vrijdag (PARTY) klaarzetten –
-            <strong>ook als je dinsdag de sprint review hebt</strong>.
-          </li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a><a href="../onderwerpen.html#html">HTML & formulieren</a><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
-
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-1/sprint-04-look-and-feel.html"><span>vorige</span> Sprint 4 · Look and Feel</a>
-      <a class="volgende" href="../semester-1/sprint-06-the-startup.html"><span>volgende</span> Sprint 6 · The Startup</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

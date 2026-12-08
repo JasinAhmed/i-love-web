@@ -1,154 +1,169 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 12 · Proof of Concept – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 12 · Proof of Concept – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-2">Semester 2 · Data-Driven Web</a></p>
-    <h1><span class="nummer">Sprint 12</span> Proof of Concept</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>1 jun – 19 jun 2026</span>
-      <span>2 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/data-driven-web/proof-of-concept">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">Afronden van semester 2 en de vragenlijst van blok 4.</p>
+	<main class="semester-2">
+		<header style="--notes: 2; --lectures: 1">
+			<p><a href="../index.html#semester-2">Semester 2 · Data-Driven Web</a></p>
+			<h1><small>Sprint 12</small> Proof of Concept</h1>
+			<p><strong>geoogst</strong> · <time datetime="2026-06-01">1 jun</time> – <time datetime="2026-06-19">19 jun 2026</time> · 2 aantekeningen · <a href="https://programma.fdnd.nl/data-driven-web/proof-of-concept">Sprint 12 op programma.fdnd.nl</a></p>
+			<p>Afronden van semester 2 en de vragenlijst van blok 4.</p>
+		</header>
 
-    <aside class="colleges" aria-labelledby="wlw-kop">
-      <h2 id="wlw-kop">We Love Web in deze sprint</h2>
-      <ul>
-        <li><a href="../we love web.html#bikkelhart">Bikkelhart</a> <span>juni 2026, datum niet genoteerd</span></li>
-      </ul>
-    </aside>
+		<aside>
+			<h2>We Love Web in deze sprint</h2>
+			<ul>
+				<li><a href="../we-love-web.html#lecture-bikkelhart">Bikkelhart</a> <small>juni 2026, datum niet genoteerd</small></li>
+			</ul>
+		</aside>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2026-05-20-vragenlijst-blok-4">
+			<article id="entry-2026-05-20-2">
+				<h3>Vragenlijst Blok 4</h3>
+				<ul>
+					<li>Ik begrijp het verschil tussen client-side JavaScript en server-side JavaScript en wanneer ik welke het handigst in kan zetten. 🍦</li>
+					<li>Ik heb een strategie voor server-side JavaScript debuggen, voor client-side JavaScript debuggen, en voor Liquid code debuggen. 😅</li>
+					<li>Ik kan GET en POST routes aanmaken en request parameters gebruiken. 🤓</li>
+					<li>Ik kan server-side JSON data fetchen uit een REST API. 😅</li>
+					<li>Ik kan data uit een REST API filteren, sorteren en zoeken via query parameters. 🤓</li>
+					<li>Ik snap wat de async en await keywords doen in JavaScript code. 🤓</li>
+					<li>Ik weet wat het doel is van een try/catch block en kan het gebruiken bij het parsen van JSON. 🫣</li>
+					<li>Ik kan met een client-side fetch een werkend formulier verrijken. 🤓</li>
+					<li>Ik kan multi-page en single-page view transitions inzetten en aanpassen. 🤓</li>
+					<li>Ik kan verschillende manieren van responsive images uitleggen en toepassen. 🤓</li>
+					<li>Ik weet hoe ik de resultaten van een performance audit moet interpreteren en hoe ik performance problemen kan oplossen. 🤓</li>
+					<li>Ik weet hoe ik met client-side JS de UX kan verbeteren, rekening houdend met progressive enhancement. 🤓</li>
+					<li>Ik weet hoe ik binnen HTML, CSS en client-side JS nieuwe technieken toe kan passen, rekening houdend met oudere browsers. 🤓</li>
+					<li>Ik weet wat objecten, arrays, strings, loops, variabelen, functies en parameters zijn, en kan die in JavaScript inzetten. 😅</li>
+					<li>Ik weet wat geavanceerdere concepten in JavaScript zijn, zoals closures, promises, callbacks, scope en de event loop. 🫣</li>
+					<li>Ik kan via GitHub met feature branches werken, pull requests aanmaken, reviewen en mergen. 🫣</li>
+					<li>Ik weet hoe ik formulieren pro-actief kan valideren met client-side code. 😅</li>
+					<li>Ik weet de eerste regel van ARIA, en wat dat betekent voor hoe ik HTML schrijf. 🤓</li>
+					<li>Ik weet wat layout shifts zijn, door wat ze veroorzaakt worden, hoe ik ze kan meten en hoe ik ze kan oplossen. 🤓</li>
+					<li>Ik weet wat de Core Web Vitals zijn, hoe ik die kan meten, en hoe ik de cijfers moet interpreteren. 🤓</li>
+					<li>Ik weet hoe perceived performance invloed heeft op de beleving van een gebruiker, en ik heb de ontwerp- en codevaardigheden om die toe te passen. 🫣</li>
+					<li>Ik kan UI states in meerdere lagen van progressive enhancement inzetten om de UX te verbeteren. 😅</li>
+					<li>Ik kan een UI leuker en prettiger maken, zonder de core functionaliteit uit het oog te verliezen. 🤓</li>
+					<li>Ik kan scroll-driven animations inzetten om de UI beter te maken. 😅</li>
+					<li>Ik weet hoe ik verschillende vormen van feature detection in kan zetten in HTML, in CSS en in client-side JS. 🍦</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#data">Data & server</a>
+					<a href="../topics.html#performance">Performance</a>
+				</footer>
+			</article>
 
-        <h3>Vragenlijst Blok 4</h3>
-        <ul>
-          <li>Ik begrijp het verschil tussen client-side JavaScript en server-side JavaScript en wanneer ik welke het handigst in kan zetten. 🍦</li>
-          <li>Ik heb een strategie voor server-side JavaScript debuggen, voor client-side JavaScript debuggen, en voor Liquid code debuggen. 😅</li>
-          <li>Ik kan GET en POST routes aanmaken en request parameters gebruiken. 🤓</li>
-          <li>Ik kan server-side JSON data fetchen uit een REST API. 😅</li>
-          <li>Ik kan data uit een REST API filteren, sorteren en zoeken via query parameters. 🤓</li>
-          <li>Ik snap wat de async en await keywords doen in JavaScript code. 🤓</li>
-          <li>Ik weet wat het doel is van een try/catch block en kan het gebruiken bij het parsen van JSON. 🫣</li>
-          <li>Ik kan met een client-side fetch een werkend formulier verrijken. 🤓</li>
-          <li>Ik kan multi-page en single-page view transitions inzetten en aanpassen. 🤓</li>
-          <li>Ik kan verschillende manieren van responsive images uitleggen en toepassen. 🤓</li>
-          <li>Ik weet hoe ik de resultaten van een performance audit moet interpreteren en hoe ik performance problemen kan oplossen. 🤓</li>
-          <li>Ik weet hoe ik met client-side JS de UX kan verbeteren, rekening houdend met progressive enhancement. 🤓</li>
-          <li>Ik weet hoe ik binnen HTML, CSS en client-side JS nieuwe technieken toe kan passen, rekening houdend met oudere browsers. 🤓</li>
-          <li>Ik weet wat objecten, arrays, strings, loops, variabelen, functies en parameters zijn, en kan die in JavaScript inzetten. 😅</li>
-          <li>Ik weet wat geavanceerdere concepten in JavaScript zijn, zoals closures, promises, callbacks, scope en de event loop. 🫣</li>
-          <li>Ik kan via GitHub met feature branches werken, pull requests aanmaken, reviewen en mergen. 🫣</li>
-          <li>Ik weet hoe ik formulieren pro-actief kan valideren met client-side code. 😅</li>
-          <li>Ik weet de eerste regel van ARIA, en wat dat betekent voor hoe ik HTML schrijf. 🤓</li>
-          <li>Ik weet wat layout shifts zijn, door wat ze veroorzaakt worden, hoe ik ze kan meten en hoe ik ze kan oplossen. 🤓</li>
-          <li>Ik weet wat de Core Web Vitals zijn, hoe ik die kan meten, en hoe ik de cijfers moet interpreteren. 🤓</li>
-          <li>Ik weet hoe perceived performance invloed heeft op de beleving van een gebruiker, en ik heb de ontwerp- en codevaardigheden om die toe te passen. 🫣</li>
-          <li>Ik kan UI states in meerdere lagen van progressive enhancement inzetten om de UX te verbeteren. 😅</li>
-          <li>Ik kan een UI leuker en prettiger maken, zonder de core functionaliteit uit het oog te verliezen. 🤓</li>
-          <li>Ik kan scroll-driven animations inzetten om de UI beter te maken. 😅</li>
-          <li>Ik weet hoe ik verschillende vormen van feature detection in kan zetten in HTML, in CSS en in client-side JS. 🍦</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#data">Data & server</a><a href="../onderwerpen.html#performance">Performance</a></p>
-      </article>
+			<article id="entry-2026-05-20-3">
+				<h3>Vragenlijst Blok 4</h3>
+				<ol>
+					<li>
+						Ik begrijp het verschil tussen client-side JavaScript en server-side
+						JavaScript en wanneer ik welke het handigst in kan zetten. 🍦
+						<p>
+							<strong>Antwoord:</strong>
+							Client-side JavaScript gebruik ik voor animaties en interactie op
+							de website. Server-side JavaScript gebruik ik voor het ophalen en
+							verwerken van data.
+						</p>
+						<p><strong>Voorbeeld:</strong></p>
+					</li>
+					<li>
+						Ik heb een strategie voor server-side JavaScript debuggen, voor
+						client-side JavaScript debuggen, en voor Liquid code debuggen. 🤓
+						<p>
+							<strong>Antwoord:</strong>
+							Ik weet hoe ik fouten kan vinden en oplossen in server-side JavaScript,
+							client-side JavaScript en Liquid code door stap voor stap te debuggen
+							met tools zoals console logs, foutmeldingen en browser developer tools.
+						</p>
+					</li>
+					<li>
+						Ik kan GET en POST routes aanmaken en request parameters gebruiken. 🤓
+						<p><strong>Antwoord:</strong> Ik kan het, maar niet volledig uit mijn hoofd.</p>
+					</li>
+					<li>
+						Ik kan server-side JSON data fetchen uit een REST API. 🍦
+						<p><strong>Antwoord:</strong></p>
+					</li>
+					<li>Ik kan data uit een REST API filteren, sorteren en zoeken via query parameters. 🤓</li>
+					<li>Ik snap wat de async en await keywords doen in JavaScript code. 🤓</li>
+					<li>Ik weet wat het doel is van een try/catch block en kan het gebruiken bij het parsen van JSON. 😅</li>
+					<li>Ik kan met een client-side fetch een werkend formulier verrijken. 🤓</li>
+					<li>Ik kan multi-page en single-page view transitions inzetten en aanpassen. 🤓</li>
+					<li>Ik kan verschillende manieren van responsive images uitleggen en toepassen. 😅</li>
+					<li>Ik weet hoe ik de resultaten van een performance audit moet interpreteren en hoe ik performance problemen kan oplossen. 🤓</li>
+					<li>Ik weet hoe ik met client-side JS de UX kan verbeteren, rekening houdend met progressive enhancement. 🤓</li>
+					<li>Ik weet hoe ik binnen HTML, CSS en client-side JS nieuwe technieken toe kan passen, rekening houdend met oudere browsers. 🤓</li>
+					<li>Ik weet wat objecten, arrays, strings, loops, variabelen, functies en parameters zijn, en kan die in JavaScript inzetten. 😅</li>
+					<li>Ik weet wat geavanceerdere concepten in JavaScript zijn, zoals closures, promises, callbacks, scope en de event loop. 😅</li>
+					<li>Ik kan via GitHub met feature branches werken, pull requests aanmaken, reviewen en mergen. 🤓</li>
+					<li>
+						Ik weet hoe ik formulieren pro-actief kan valideren met client-side code. 😅
+						<p><strong>Antwoord:</strong> Dat kan ik nog niet goed.</p>
+					</li>
+					<li>
+						Ik weet de eerste regel van ARIA, en wat dat betekent voor hoe ik HTML schrijf. 🍦
+						<p>
+							<strong>Antwoord:</strong>
+							Gebruik geen ARIA als gewone HTML hetzelfde al goed kan oplossen.
+						</p>
+					</li>
+					<li>Ik weet wat layout shifts zijn, door wat ze veroorzaakt worden, hoe ik ze kan meten en hoe ik ze kan oplossen. 🤓</li>
+					<li>Ik weet wat de Core Web Vitals zijn, hoe ik die kan meten, en hoe ik de cijfers moet interpreteren. 🤓</li>
+					<li>Ik weet hoe perceived performance invloed heeft op de beleving van een gebruiker, en ik heb de ontwerp- en codevaardigheden om die toe te passen. 🤓</li>
+					<li>Ik kan UI states in meerdere lagen van progressive enhancement inzetten om de UX te verbeteren. 🤓</li>
+					<li>Ik kan een UI leuker en prettiger maken, zonder de core functionaliteit uit het oog te verliezen. 🤓</li>
+					<li>Ik kan scroll-driven animations inzetten om de UI beter te maken. 🤓</li>
+					<li>Ik weet hoe ik verschillende vormen van feature detection in kan zetten in HTML, in CSS en in client-side JS. 🤓</li>
+				</ol>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#data">Data & server</a>
+					<a href="../topics.html#html">HTML & formulieren</a>
+				</footer>
+			</article>
+		</section>
 
-      <article id="2026-05-20-vragenlijst-blok-4-2">
+		<nav>
+			<a href="../semester-2/sprint-11-pleasurable-ui.html"><small>vorige</small> Sprint 11 · Pleasurable UI</a>
+			<a href="../semester-3/sprint-13-your-tribe-for-life.html"><small>volgende</small> Sprint 13 · Your Tribe for Life</a>
+		</nav>
+	</main>
 
-        <h3>Vragenlijst Blok 4</h3>
-        <ol>
-          <li>
-            Ik begrijp het verschil tussen client-side JavaScript en server-side
-            JavaScript en wanneer ik welke het handigst in kan zetten. 🍦
-            <p>
-              <strong>Antwoord:</strong>
-              Client-side JavaScript gebruik ik voor animaties en interactie op
-              de website. Server-side JavaScript gebruik ik voor het ophalen en
-              verwerken van data.
-            </p>
-            <p><strong>Voorbeeld:</strong></p>
-          </li>
-          <li>
-            Ik heb een strategie voor server-side JavaScript debuggen, voor
-            client-side JavaScript debuggen, en voor Liquid code debuggen. 🤓
-            <p>
-              <strong>Antwoord:</strong>
-              Ik weet hoe ik fouten kan vinden en oplossen in server-side JavaScript,
-              client-side JavaScript en Liquid code door stap voor stap te debuggen
-              met tools zoals console logs, foutmeldingen en browser developer tools.
-            </p>
-          </li>
-          <li>
-            Ik kan GET en POST routes aanmaken en request parameters gebruiken. 🤓
-            <p><strong>Antwoord:</strong> Ik kan het, maar niet volledig uit mijn hoofd.</p>
-          </li>
-          <li>
-            Ik kan server-side JSON data fetchen uit een REST API. 🍦
-            <p><strong>Antwoord:</strong></p>
-          </li>
-          <li>Ik kan data uit een REST API filteren, sorteren en zoeken via query parameters. 🤓</li>
-          <li>Ik snap wat de async en await keywords doen in JavaScript code. 🤓</li>
-          <li>Ik weet wat het doel is van een try/catch block en kan het gebruiken bij het parsen van JSON. 😅</li>
-          <li>Ik kan met een client-side fetch een werkend formulier verrijken. 🤓</li>
-          <li>Ik kan multi-page en single-page view transitions inzetten en aanpassen. 🤓</li>
-          <li>Ik kan verschillende manieren van responsive images uitleggen en toepassen. 😅</li>
-          <li>Ik weet hoe ik de resultaten van een performance audit moet interpreteren en hoe ik performance problemen kan oplossen. 🤓</li>
-          <li>Ik weet hoe ik met client-side JS de UX kan verbeteren, rekening houdend met progressive enhancement. 🤓</li>
-          <li>Ik weet hoe ik binnen HTML, CSS en client-side JS nieuwe technieken toe kan passen, rekening houdend met oudere browsers. 🤓</li>
-          <li>Ik weet wat objecten, arrays, strings, loops, variabelen, functies en parameters zijn, en kan die in JavaScript inzetten. 😅</li>
-          <li>Ik weet wat geavanceerdere concepten in JavaScript zijn, zoals closures, promises, callbacks, scope en de event loop. 😅</li>
-          <li>Ik kan via GitHub met feature branches werken, pull requests aanmaken, reviewen en mergen. 🤓</li>
-          <li>
-            Ik weet hoe ik formulieren pro-actief kan valideren met client-side code. 😅
-            <p><strong>Antwoord:</strong> Dat kan ik nog niet goed.</p>
-          </li>
-          <li>
-            Ik weet de eerste regel van ARIA, en wat dat betekent voor hoe ik HTML schrijf. 🍦
-            <p>
-              <strong>Antwoord:</strong>
-              Gebruik geen ARIA als gewone HTML hetzelfde al goed kan oplossen.
-            </p>
-          </li>
-          <li>Ik weet wat layout shifts zijn, door wat ze veroorzaakt worden, hoe ik ze kan meten en hoe ik ze kan oplossen. 🤓</li>
-          <li>Ik weet wat de Core Web Vitals zijn, hoe ik die kan meten, en hoe ik de cijfers moet interpreteren. 🤓</li>
-          <li>Ik weet hoe perceived performance invloed heeft op de beleving van een gebruiker, en ik heb de ontwerp- en codevaardigheden om die toe te passen. 🤓</li>
-          <li>Ik kan UI states in meerdere lagen van progressive enhancement inzetten om de UX te verbeteren. 🤓</li>
-          <li>Ik kan een UI leuker en prettiger maken, zonder de core functionaliteit uit het oog te verliezen. 🤓</li>
-          <li>Ik kan scroll-driven animations inzetten om de UI beter te maken. 🤓</li>
-          <li>Ik weet hoe ik verschillende vormen van feature detection in kan zetten in HTML, in CSS en in client-side JS. 🤓</li>
-        </ol>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#data">Data & server</a><a href="../onderwerpen.html#html">HTML & formulieren</a></p>
-      </article>
-
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-2/sprint-11-pleasurable-ui.html"><span>vorige</span> Sprint 11 · Pleasurable UI</a>
-      <a class="volgende" href="../semester-3/sprint-13-your-tribe-for-life.html"><span>volgende</span> Sprint 13 · Your Tribe for Life</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

@@ -1,637 +1,755 @@
 /* =========================================================
-   I Love Web – digital garden
-   ========================================================= */
+	I LOVE WEB – DIGITAL GARDEN
+	mobile first → 48em → 64em
+	========================================================= */
 
+/* LICHT EN DONKER
+	Elke kleur staat één keer hier, met light-dark(licht, donker).
+	color-scheme bepaalt welke van de twee de browser pakt:
+	"light dark" volgt de computer, de knop in de header kan hem op light of dark zetten.
+	light-dark(): newly available in 2024, sinds november 2026 widely available. */
 :root {
-  --papier: #f4f0e6;
-  --vlak: #fbf9f3;
-  --inkt: #1e231c;
-  --grijs: #5d6357;
-  --lijn: #d9d1bd;
-  --mos: #3f6b3a;
-  --blad: #7fa35b;
-  --aarde: #9a6a44;
-  --zacht: #e8e2d2;
+	/* elk semester heeft een eigen kleur, die komt uit --hue */
+	--hue: 110;
 
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: system-ui, "Segoe UI", sans-serif;
-  --mono: Consolas, "SF Mono", monospace;
+	--color-paper: light-dark(hsl(43 40% 93%), hsl(80 12% 8%));
+	--color-surface: light-dark(hsl(43 45% 97%), hsl(80 12% 11%));
+	--color-ink: light-dark(hsl(90 10% 12%), hsl(45 20% 90%));
+	--color-muted: light-dark(hsl(80 6% 34%), hsl(70 6% 64%));
+	--color-line: light-dark(hsl(43 25% 80%), hsl(80 8% 20%));
+	--color-soil: light-dark(hsl(28 35% 36%), hsl(28 30% 30%));
+	--color-seed: light-dark(hsl(28 45% 46%), hsl(28 45% 55%));
+	--color-flower: hsl(340 75% 72%);
+	--color-heart: hsl(45 95% 55%);
 
-  color-scheme: light dark;
+	--font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	--font-body: system-ui, "Segoe UI", sans-serif;
+	--font-mono: Consolas, "SF Mono", monospace;
+
+	--space: 1rem;
+	--radius: .6rem;
+	--text-width: 40rem;
+
+	color-scheme: light dark;
+
+	/* zonder JavaScript werkt de knop ook, alleen per pagina */
+	&:has([value="light"]:checked) {
+		color-scheme: light;
+	}
+
+	&:has([value="dark"]:checked) {
+		color-scheme: dark;
+	}
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --papier: #151812;
-    --vlak: #1c2018;
-    --inkt: #e9e6dc;
-    --grijs: #a3a796;
-    --lijn: #30362b;
-    --mos: #a3c77f;
-    --blad: #6f9a4f;
-    --aarde: #cf9b6e;
-    --zacht: #242a1f;
-  }
+/* de kleuren opnieuw uitrekenen waar --hue kan veranderen */
+:root,
+main,
+section,
+article,
+li {
+	--color-accent: light-dark(hsl(var(--hue) 55% 30%), hsl(var(--hue) 55% 72%));
+	--color-leaf: light-dark(hsl(var(--hue) 45% 50%), hsl(var(--hue) 45% 52%));
+	--color-stem: light-dark(hsl(var(--hue) 40% 28%), hsl(var(--hue) 40% 45%));
 }
 
-* { box-sizing: border-box; }
+/* kleur per semester, ook in lijstjes en colleges die naar een semester linken */
+.semester-1,
+article:has(> footer a[href^="semester-1/"]),
+li:has(> a[href^="semester-1/"]) {
+	--hue: 110;
+}
+
+.semester-2,
+article:has(> footer a[href^="semester-2/"]),
+li:has(> a[href^="semester-2/"]) {
+	--hue: 42;
+}
+
+.semester-3,
+article:has(> footer a[href^="semester-3/"]),
+li:has(> a[href^="semester-3/"]) {
+	--hue: 16;
+}
+
+.semester-4,
+article:has(> footer a[href^="semester-4/"]),
+li:has(> a[href^="semester-4/"]) {
+	--hue: 215;
+}
+
+
+/* ---------- algemeen ---------- */
+
+* {
+	box-sizing: border-box;
+}
 
 body {
-  margin: 0;
-  background: var(--papier);
-  color: var(--inkt);
-  font-family: var(--sans);
-  line-height: 1.6;
+	margin: 0;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-body);
+	line-height: 1.6;
 }
 
-main {
-  max-width: 50rem;
-  margin-inline: auto;
-  padding: 2rem 1.25rem 4rem;
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	line-height: 1.2;
 }
 
-h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
-  margin: .3em 0 .4em;
+small {
+	color: var(--color-muted);
 }
 
 a {
-  color: inherit;
-  text-decoration-color: var(--blad);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+	color: inherit;
+	text-decoration-color: var(--color-accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+
+	&:is(:hover, :focus-visible) {
+		color: var(--color-accent);
+		text-decoration-style: wavy;
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--color-accent);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
 }
 
-a:hover { color: var(--mos); }
 
-a:focus-visible {
-  outline: 3px solid var(--aarde);
-  outline-offset: 2px;
-  border-radius: 2px;
+/* ---------- header van de site ---------- */
+
+body > header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: calc(var(--space) / 2) calc(var(--space) * 1.5);
+	max-width: 64rem;
+	margin-inline: auto;
+	padding: var(--space) var(--space) 0;
+
+	> a {
+		font-family: var(--font-display);
+		font-size: 1.2rem;
+		font-weight: 600;
+		text-decoration: none;
+
+		/* een blaadje voor de naam */
+		&::before {
+			content: "";
+			display: inline-block;
+			width: .6em;
+			height: .6em;
+			margin-right: .45em;
+			border-radius: 0 100%;
+			background: var(--color-leaf);
+			transition: rotate .4s;
+		}
+
+		&:is(:hover, :focus-visible)::before {
+			rotate: 90deg;
+		}
+	}
+
+	ul {
+		display: flex;
+		gap: var(--space);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	nav a {
+		display: block;
+		padding-block: .25rem;
+		color: var(--color-muted);
+		text-decoration: none;
+
+		&.current {
+			color: var(--color-ink);
+			text-decoration: underline;
+			text-decoration-color: var(--color-leaf);
+		}
+	}
+
+	/* knop voor licht / donker */
+	fieldset {
+		display: flex;
+		align-items: center;
+		gap: .3rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-size: .85rem;
+	}
+
+	legend {
+		float: left;
+		margin-inline-end: .3rem;
+		color: var(--color-muted);
+	}
+
+	label {
+		position: relative;
+		padding: .2rem .65rem;
+		border: 1px solid var(--color-line);
+		border-radius: 99px;
+		cursor: pointer;
+		transition: border-color .2s, background .2s;
+
+		&:hover,
+		&:has(:focus-visible) {
+			border-color: var(--color-leaf);
+		}
+
+		&:has(:focus-visible) {
+			outline: 3px solid var(--color-accent);
+			outline-offset: 2px;
+		}
+
+		&:has(:checked) {
+			border-color: var(--color-leaf);
+			background: color-mix(in hsl, var(--color-leaf) 25%, transparent);
+		}
+	}
+
+	/* het rondje verstoppen, maar wel bereikbaar met tab en pijltjes */
+	input {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
 }
 
-/* ---------- kop en voet ---------- */
 
-.kop {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .5rem 1.5rem;
-  max-width: 50rem;
-  margin-inline: auto;
-  padding: 1.25rem 1.25rem 0;
+/* ---------- main ---------- */
+
+main {
+	max-width: 50rem;
+	margin-inline: auto;
+	padding: calc(var(--space) * 2) var(--space) calc(var(--space) * 4);
+
+	> p {
+		max-width: var(--text-width);
+	}
+
+	@media (min-width: 64em) {
+		max-width: 64rem;
+	}
 }
 
-.logo {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  text-decoration: none;
+
+/* ---------- kop van een pagina, met een plant ernaast ---------- */
+
+main > header {
+	position: relative;
+	padding-inline-end: 4rem;
+	padding-block-end: var(--space);
+	border-block-end: .45rem solid var(--color-soil);
+
+	h1 {
+		margin: .2em 0 .3em;
+		font-size: clamp(2.2rem, 7vw, 3.6rem);
+
+		small {
+			display: block;
+			font-family: var(--font-mono);
+			font-size: 1rem;
+			font-weight: 400;
+		}
+	}
+
+	p {
+		max-width: var(--text-width);
+		color: var(--color-muted);
+	}
+
+	strong {
+		color: var(--color-accent);
+	}
+
+	&::before {
+		position: absolute;
+		inset-inline-end: 0;
+		inset-block-end: 0;
+	}
 }
 
-.logo::before {
-  content: "";
-  display: inline-block;
-  width: .55em;
-  height: .55em;
-  margin-right: .45em;
-  border-radius: 0 60% 0 60%;
-  background: var(--blad);
+/* DE PLANT
+	--notes (aantekeningen) bepaalt hoe hoog hij is en hoeveel blaadjes hij heeft,
+	--lectures (We Love Web) geeft een bloem. Zonder aantekeningen is het een zaadje.
+	--grow en --sway worden door GSAP aangepast, zonder JS staat hij gewoon recht. */
+:is(.garden li, main > header)[style]::before {
+	--_flower: calc(min(var(--lectures), 1) * 1.4rem);
+	--_leaf: calc(min(var(--notes), 1) * .7rem);
+	--_stem: calc(min(var(--notes), 1) * 3px);
+
+	content: "";
+	inline-size: 3rem;
+	block-size: calc(var(--notes) * .5rem + 1rem);
+	background:
+		radial-gradient(circle closest-side, var(--color-heart) 40%, var(--color-flower) 45% 95%, transparent) 50% 0 / var(--_flower) var(--_flower) no-repeat,
+		radial-gradient(var(--_leaf) .3rem at 30% 50%, var(--color-leaf) 95%, transparent) 0 100% / 100% 1rem,
+		radial-gradient(var(--_leaf) .3rem at 70% 50%, var(--color-leaf) 95%, transparent) 0 calc(100% - .5rem) / 100% 1rem,
+		radial-gradient(.5rem .3rem at 50% 100%, var(--color-seed) 95%, transparent) no-repeat,
+		linear-gradient(var(--color-stem) 0 0) 50% 100% / var(--_stem) calc(100% - .4rem) no-repeat;
+	transform-origin: 50% 100%;
+	scale: 1 var(--grow, 1);
+	rotate: var(--sway, 0deg);
 }
 
-.kop nav {
-  display: flex;
-  gap: 1.25rem;
+
+/* ---------- de tuin: elk semester is een tuinbed ---------- */
+
+.garden {
+	margin-block-start: calc(var(--space) * 3.5);
+
+	h2 {
+		margin-block-end: calc(var(--space) * 1.5);
+		font-size: 1.6rem;
+
+		small {
+			display: block;
+			font-family: var(--font-body);
+			font-size: .9rem;
+			font-weight: 400;
+		}
+	}
+
+	ol {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+		row-gap: calc(var(--space) * 2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* plant en bordje staan in twee rijen die over het hele bed gelijk lopen */
+	li {
+		display: grid;
+		grid-row: span 2;
+		/* subgrid: newly available in 2023, nu widely available */
+		grid-template-rows: subgrid;
+		row-gap: 0;
+
+		&::before {
+			justify-self: center;
+			align-self: end;
+			transition: scale .3s;
+		}
+
+		&:has(a:is(:hover, :focus-visible))::before {
+			scale: 1.12 calc(var(--grow, 1) * 1.12);
+		}
+	}
+
+	/* vakanties en assessments: geen plant, alleen een bordje */
+	li:not([style]) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		padding-block: .3rem;
+		border-block: 1px dashed var(--color-line);
+		color: var(--color-muted);
+		font-size: .85rem;
+		font-style: italic;
+		text-align: center;
+	}
+
+	a {
+		display: block;
+		height: 100%;
+		padding: .5rem .4rem;
+		border-block-start: .45rem solid var(--color-soil);
+		text-decoration: none;
+
+		&:is(:hover, :focus-visible) {
+			background: color-mix(in hsl, var(--color-leaf) 18%, transparent);
+			color: inherit;
+		}
+
+		&:focus-visible {
+			outline-offset: -3px;
+		}
+
+		&.current small {
+			color: var(--color-accent);
+			font-weight: 600;
+		}
+	}
+
+	strong {
+		display: block;
+		font-family: var(--font-display);
+		line-height: 1.25;
+	}
+
+	small {
+		font-size: .8rem;
+	}
+
+	@media (min-width: 64em) {
+		ol {
+			grid-template-columns: none;
+			grid-template-rows: auto auto;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+		}
+
+		/* op desktop staan de bordjes rechtop tussen de planten */
+		li:not([style]) {
+			grid-column: auto;
+			grid-row: span 2;
+			align-self: end;
+			justify-self: center;
+			border: 0;
+			writing-mode: vertical-rl;
+			rotate: 180deg;
+		}
+	}
 }
 
-.kop nav a {
-  text-decoration: none;
-  color: var(--grijs);
+
+/* ---------- We Love Web in een sprint ---------- */
+
+aside {
+	margin-block: calc(var(--space) * 2);
+	padding: var(--space) calc(var(--space) * 1.25);
+	border-inline-start: 4px solid var(--color-leaf);
+	background: color-mix(in hsl, var(--color-leaf) 12%, var(--color-surface));
+
+	h2 {
+		margin: 0 0 .5rem;
+		font-size: 1.1rem;
+	}
+
+	ul {
+		margin: 0;
+		padding-inline-start: 1.1rem;
+	}
 }
 
-.kop nav a[aria-current="page"] {
-  color: var(--inkt);
-  text-decoration: underline;
-  text-decoration-color: var(--blad);
-}
 
-.voet {
-  max-width: 50rem;
-  margin-inline: auto;
-  padding: 2rem 1.25rem 3rem;
-  border-top: 1px dashed var(--lijn);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--grijs);
-  font-size: .9rem;
-}
+/* ---------- daily journal en colleges: een pad door de tuin ---------- */
 
-.voet p { margin: 0; }
-
-/* ---------- startpagina ---------- */
-
-.welkom p {
-  max-width: 38rem;
-  font-size: 1.1rem;
-  color: var(--grijs);
-}
-
-.nu {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: .8rem 1.1rem;
-  border: 1px solid var(--blad);
-  border-radius: .6rem;
-  background: var(--vlak);
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  text-decoration: none;
-}
-
-.nu span {
-  display: block;
-  font-family: var(--sans);
-  font-size: .8rem;
-  color: var(--mos);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-}
-
-.semester { margin-top: 3.5rem; }
-
-.semester h2 {
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
-  padding-bottom: .5rem;
-  border-bottom: 2px solid var(--inkt);
-}
-
-.semester h2 span,
-.semester h2 small {
-  display: block;
-  font-family: var(--sans);
-  font-size: .8rem;
-  font-weight: 500;
-  color: var(--grijs);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.semester h2 small {
-  display: inline;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.bedden {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.bed a {
-  display: grid;
-  grid-template-columns: 2rem 2.5rem 1fr auto;
-  align-items: end;
-  gap: 1rem;
-  padding: .9rem .5rem;
-  border-bottom: 1px solid var(--lijn);
-  text-decoration: none;
-}
-
-.bed a:hover { background: var(--zacht); color: inherit; }
-
-.bed .nummer {
-  font-family: var(--mono);
-  font-size: .9rem;
-  color: var(--grijs);
-}
-
-.bed .naam {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-}
-
-.bed .naam small {
-  display: block;
-  font-family: var(--sans);
-  font-size: .85rem;
-  color: var(--grijs);
-}
-
-.bed .tel {
-  font-size: .85rem;
-  color: var(--grijs);
-  text-align: right;
-}
-
-.bed .tel b {
-  display: block;
-  color: var(--mos);
-  font-weight: 600;
-}
-
-.bed.zaadje .naam { color: var(--grijs); }
-
-.pauze {
-  padding: .5rem .5rem .5rem 4.5rem;
-  border-bottom: 1px dashed var(--lijn);
-  font-size: .85rem;
-  font-style: italic;
-  color: var(--grijs);
-}
-
-/* plantje: hoe meer aantekeningen, hoe hoger */
-.plant {
-  position: relative;
-  justify-self: center;
-  width: 3px;
-  height: calc(.6rem + var(--groei, 0) * .17rem);
-  background: var(--mos);
-  border-radius: 2px;
-}
-
-.plant::before,
-.plant::after {
-  content: "";
-  position: absolute;
-  width: .6rem;
-  height: .35rem;
-  background: var(--blad);
-}
-
-.plant::before {
-  top: 0;
-  right: 2px;
-  border-radius: 100% 0;
-}
-
-.plant::after {
-  top: 35%;
-  left: 2px;
-  border-radius: 0 100%;
-}
-
-.plant.zaad {
-  width: .45rem;
-  height: .45rem;
-  margin-bottom: .3rem;
-  border-radius: 50%;
-  background: var(--aarde);
-}
-
-.plant.zaad::before,
-.plant.zaad::after { content: none; }
-
-.groeit .plant {
-  animation: wiegen 3s ease-in-out infinite alternate;
-  transform-origin: bottom;
-}
-
-@keyframes wiegen {
-  from { rotate: -6deg; }
-  to { rotate: 6deg; }
-}
-
-.los { margin-top: 3.5rem; }
-
-.los h2 { font-size: 1.5rem; }
-
-.laatst,
-.kiem,
-.inhoud {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.laatst li,
-.kiem li,
-.inhoud li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  padding: .55rem 0;
-  border-bottom: 1px solid var(--lijn);
-}
-
-.laatst span,
-.kiem span,
-.inhoud span {
-  font-size: .85rem;
-  color: var(--grijs);
-}
-
-.kiem {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  column-gap: 2rem;
-}
-
-.onderwerpen {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-
-.onderwerpen a {
-  padding: .3rem .8rem;
-  border: 1px solid var(--lijn);
-  border-radius: 99px;
-  background: var(--vlak);
-  text-decoration: none;
-  font-size: .95rem;
-}
-
-.onderwerpen a:hover { border-color: var(--blad); }
-
-.onderwerpen span {
-  color: var(--grijs);
-  font-size: .8rem;
-  margin-left: .2rem;
-}
-
-.noot {
-  margin-top: 3rem;
-  font-size: .85rem;
-  color: var(--grijs);
-}
-
-/* ---------- sprintpagina ---------- */
-
-.kruimel {
-  margin: 0;
-  font-size: .9rem;
-  color: var(--grijs);
-}
-
-h1 .nummer {
-  display: block;
-  font-family: var(--mono);
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--grijs);
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem 1.2rem;
-  font-size: .9rem;
-  color: var(--grijs);
-}
-
-.status {
-  font-weight: 600;
-  color: var(--inkt);
-}
-
-.status::before {
-  content: "";
-  display: inline-block;
-  width: .55rem;
-  height: .55rem;
-  margin-right: .4rem;
-  border-radius: 50%;
-  background: var(--aarde);
-}
-
-.status.geoogst::before { background: var(--grijs); }
-.status.groeit::before { background: var(--blad); }
-
-.intro {
-  font-size: 1.15rem;
-  max-width: 38rem;
-}
-
-.colleges {
-  margin: 2rem 0;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--aarde);
-  background: var(--vlak);
-}
-
-.colleges h2 {
-  margin: 0 0 .5rem;
-  font-size: 1.1rem;
-}
-
-.colleges ul {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.colleges span {
-  color: var(--grijs);
-  font-size: .85rem;
-}
-
-.sectie {
-  margin-top: 2.5rem;
-  font-size: 1.5rem;
-}
-
-.leeg {
-  padding: 1.5rem;
-  border: 1px dashed var(--lijn);
-  border-radius: .6rem;
-  color: var(--grijs);
-}
-
-/* de aantekeningen zelf, als een pad door de tuin */
 .journal {
-  border-left: 2px solid var(--lijn);
-  padding-left: 1.5rem;
+	position: relative;
+	margin-block-start: calc(var(--space) * 2.5);
+	padding-inline-start: calc(var(--space) * 1.5);
+	border-inline-start: 2px solid var(--color-line);
+
+	> h2 {
+		font-size: 1.5rem;
+	}
+
+	> p {
+		padding: calc(var(--space) * 1.5);
+		border: 1px dashed var(--color-line);
+		border-radius: var(--radius);
+		color: var(--color-muted);
+	}
+
+	article {
+		position: relative;
+		max-width: 46rem;
+		margin-block-end: calc(var(--space) * 2.5);
+		scroll-margin-block-start: var(--space);
+
+		/* bolletje op het pad */
+		&::before {
+			content: "";
+			position: absolute;
+			inset-inline-start: calc(var(--space) * -1.5 - 6px);
+			inset-block-start: .45rem;
+			width: 10px;
+			height: 10px;
+			border: 2px solid var(--color-accent);
+			border-radius: 50%;
+			background: var(--color-paper);
+		}
+
+		&:target::before {
+			background: var(--color-leaf);
+		}
+	}
+
+	:is(h2, h3) {
+		margin: 0 0 .5rem;
+		font-size: 1.35rem;
+	}
+
+	h4 {
+		margin: 1.2rem 0 .4rem;
+		color: var(--color-accent);
+		font-size: .85rem;
+		letter-spacing: .06em;
+		text-transform: uppercase;
+	}
+
+	h5 {
+		margin: 1rem 0 .3rem;
+		font-size: 1rem;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--radius);
+	}
+
+	code {
+		padding: .1em .35em;
+		border-radius: .3em;
+		background: color-mix(in hsl, var(--color-line) 50%, transparent);
+		font-family: var(--font-mono);
+		font-size: .88em;
+	}
+
+	pre {
+		overflow-x: auto;
+		padding: var(--space);
+		border-radius: var(--radius);
+		background: color-mix(in hsl, var(--color-line) 50%, transparent);
+		font-size: .85rem;
+
+		code {
+			padding: 0;
+			background: none;
+		}
+	}
+
+	/* onderwerpen onder een aantekening */
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .4rem;
+		margin-block-start: .75rem;
+		font-size: .8rem;
+	}
+
+	footer :is(a, small) {
+		padding: .2rem .6rem;
+		border-radius: 99px;
+		background: color-mix(in hsl, var(--color-leaf) 22%, transparent);
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+
+	footer a {
+		transition: translate .2s;
+
+		&:is(:hover, :focus-visible) {
+			translate: 0 -2px;
+			background: color-mix(in hsl, var(--color-leaf) 40%, transparent);
+		}
+	}
+
+	/* Progressive enhancement: scroll-driven animations werken nog niet in elke browser.
+		Zonder support staat het pad en alles er gewoon. */
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			/* het pad groeit mee als je scrollt */
+			&::before {
+				content: "";
+				position: absolute;
+				inset-inline-start: -2px;
+				inset-block: 0;
+				width: 2px;
+				background: var(--color-leaf);
+				transform-origin: top;
+				animation: grow-down linear both;
+				animation-timeline: scroll(root);
+			}
+
+			article {
+				animation: slide-in linear both;
+				animation-timeline: view();
+				animation-range: entry 10% cover 25%;
+			}
+
+			article::before {
+				animation: fill-in linear both;
+				animation-timeline: view();
+				animation-range: entry 30% cover 40%;
+			}
+		}
+	}
 }
 
-.journal article {
-  position: relative;
-  margin-bottom: 2.5rem;
-  scroll-margin-top: 1rem;
-}
-
-.journal article::before {
-  content: "";
-  position: absolute;
-  left: calc(-1.5rem - 6px);
-  top: .45rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--papier);
-  border: 2px solid var(--mos);
-}
-
-.journal article:target::before { background: var(--blad); }
-
-.journal h2,
-.journal h3 {
-  font-size: 1.35rem;
-  margin: 0 0 .5rem;
-}
-
-.journal h4 {
-  margin: 1.2rem 0 .4rem;
-  font-size: .85rem;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--mos);
-}
-
-.journal h3 ~ h3 {
-  font-size: 1.1rem;
-  margin-top: 1.5rem;
-}
-
-.journal h5 {
-  margin: 1rem 0 .3rem;
-  font-size: 1rem;
-}
-
-.journal li { margin: .3rem 0; }
-
-.journal img {
-  max-width: 100%;
-  height: auto;
-  border-radius: .5rem;
-}
-
-.journal code {
-  font-family: var(--mono);
-  font-size: .88em;
-  padding: .1em .35em;
-  background: var(--zacht);
-  border-radius: .3em;
-}
-
-.journal pre {
-  overflow-x: auto;
-  padding: 1rem;
-  background: var(--zacht);
-  border-radius: .5rem;
-  font-size: .85rem;
-}
-
-.journal pre code {
-  padding: 0;
-  background: none;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin: .75rem 0 0;
-  font-size: .8rem;
-}
-
-.tags a,
-.tags span {
-  padding: .1rem .55rem;
-  border-radius: 99px;
-  background: var(--zacht);
-  color: var(--grijs);
-  text-decoration: none;
-}
-
-.tags a:hover { color: var(--mos); }
-
-.inhoud { margin-bottom: 3rem; }
-
-.buren {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 3rem;
-}
-
-.buren a {
-  padding: .8rem 1rem;
-  border: 1px solid var(--lijn);
-  border-radius: .6rem;
-  text-decoration: none;
-  font-family: var(--serif);
-}
-
-.buren a:hover { border-color: var(--blad); }
-
-.buren span {
-  display: block;
-  font-family: var(--sans);
-  font-size: .8rem;
-  color: var(--grijs);
-}
-
-.buren .volgende { text-align: right; }
-
-.onderwerp { margin-top: 2.5rem; scroll-margin-top: 1rem; }
-
-/* ---------- scroll progress bar ---------- */
-
-.progress-bar {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 4px;
-  background: var(--mos);
-  transform-origin: left;
-  transform: scaleX(0);
-  z-index: 10;
-  animation: progress linear;
-  animation-timeline: scroll();
-}
-
-@keyframes progress {
-  to { transform: scaleX(1); }
-}
-
-/* ---------- aantekeningen schuiven in beeld ---------- */
-
-@supports (animation-timeline: view()) {
-  .journal article {
-    animation: slide-in linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 25%;
-  }
+@keyframes grow-down {
+	from {
+		scale: 1 0;
+	}
 }
 
 @keyframes slide-in {
-  from {
-    opacity: 0;
-    translate: 0 30px;
-  }
+	from {
+		opacity: 0;
+		translate: 0 30px;
+	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-  }
+@keyframes fill-in {
+	to {
+		background: var(--color-leaf);
+	}
 }
 
-@media (max-width: 34rem) {
-  .bed a {
-    grid-template-columns: 1.5rem 2rem 1fr;
-  }
 
-  .bed .tel {
-    grid-column: 3;
-    text-align: left;
-  }
+/* ---------- vorige / volgende sprint ---------- */
 
-  .pauze { padding-left: 4rem; }
+main > nav {
+	display: grid;
+	gap: var(--space);
+	margin-block-start: calc(var(--space) * 3);
 
-  .buren { grid-template-columns: 1fr; }
-  .buren .volgende { text-align: left; }
+	a {
+		padding: .8rem var(--space);
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius);
+		font-family: var(--font-display);
+		text-decoration: none;
+		transition: translate .2s, border-color .2s;
+
+		&:is(:hover, :focus-visible) {
+			translate: 0 -2px;
+			border-color: var(--color-leaf);
+		}
+
+		&:last-child:not(:first-child) {
+			text-align: end;
+		}
+	}
+
+	small {
+		display: block;
+		font-family: var(--font-body);
+		font-size: .8rem;
+	}
+
+	@media (min-width: 48em) {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+
+/* ---------- lijstjes: laatst geplant, kiemplantjes, onderwerpen, colleges ---------- */
+
+main > section:not(.garden, .journal) {
+	margin-block-start: calc(var(--space) * 3.5);
+	scroll-margin-block-start: var(--space);
+}
+
+:is(main > ol, main > section > ul) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: .25rem var(--space);
+		padding: .55rem 0 .55rem .75rem;
+		border-block-end: 1px solid var(--color-line);
+		border-inline-start: 3px solid var(--color-leaf);
+	}
+
+	small {
+		font-size: .85rem;
+	}
+}
+
+.topics {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+
+	a {
+		padding: .3rem .8rem;
+		border: 1px solid var(--color-line);
+		border-radius: 99px;
+		background: var(--color-surface);
+		text-decoration: none;
+		transition: translate .2s, border-color .2s;
+
+		&:is(:hover, :focus-visible) {
+			translate: 0 -2px;
+			border-color: var(--color-leaf);
+		}
+	}
+}
+
+
+/* ---------- footer ---------- */
+
+body > footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--space);
+	max-width: 64rem;
+	margin-inline: auto;
+	padding: calc(var(--space) * 2) var(--space) calc(var(--space) * 3);
+	border-block-start: 1px dashed var(--color-line);
+	color: var(--color-muted);
+	font-size: .9rem;
+
+	p {
+		margin: 0;
+	}
+}
+
+
+/* ---------- vallende blaadjes (die maakt scripts/garden.js) ---------- */
+
+body > svg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	pointer-events: none;
+	fill: light-dark(hsl(var(--hue) 45% 50%), hsl(var(--hue) 40% 40%));
+	stroke: light-dark(hsl(var(--hue) 40% 30%), hsl(var(--hue) 35% 24%));
+	stroke-linecap: round;
+
+	path + path {
+		fill: none;
+	}
+}
+
+
+/* ---------- beweging ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Progressive enhancement: cross-document view transitions, nog niet in elke browser.
+		De naam van een sprint schuift van de tuin naar de kop van de sprintpagina. */
+	@view-transition {
+		navigation: auto;
+	}
+
+	/* op de tuin zet scripts/garden.js deze naam op de sprint waar je op klikt */
+	main[class^="semester-"] > header h1 {
+		view-transition-name: sprint-title;
+	}
+
+	/* de sprint die nu loopt klopt zachtjes */
+	.garden li:has(a.current)::before {
+		animation: pulse 2s ease-in-out infinite;
+	}
+}
+
+@keyframes pulse {
+	50% {
+		scale: 1.15;
+	}
 }

@@ -1,285 +1,247 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I Love Web – mijn digital garden</title>
-  <link rel="stylesheet" href="styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>I Love Web – mijn digital garden</title>
+	<link rel="stylesheet" href="styles/garden.css">
+	<script src="scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="scripts/garden.js" defer></script>
 </head>
 
-<body class="home">
-  <header class="kop">
-    <a class="logo" href="index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="index.html" aria-current="page">Tuin</a>
-      <a href="onderwerpen.html">Onderwerpen</a>
-      <a href="we love web.html">We Love Web</a>
-    </nav>
-  </header>
+<body>
+	<header>
+		<a href="index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="index.html" class="current">Tuin</a></li>
+				<li><a href="topics.html">Onderwerpen</a></li>
+				<li><a href="we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <section class="welkom">
-      <h1>Mijn digital garden</h1>
-      <p>
-        Hier houd ik bij wat ik leer bij FDND. Elke sprint is een stuk van de tuin:
-        daarin staan mijn daily checkouts, learning journals en de We Love Web
-        colleges van die weken. Hoe hoger het plantje, hoe meer er in die sprint staat.
-        Niet alles is af, sommige dingen groeien nog.
-      </p>
-      <a class="nu" href="semester-3/sprint-17-user-needs.html">
-        <span>Nu aan het groeien</span>
-        Sprint 17 · User Needs
-      </a>
-    </section>
+	<main>
+		<header style="--notes: 0; --lectures: 0">
+			<h1>Mijn digital garden</h1>
+			<p>Hier houd ik bij wat ik leer bij FDND. Elke sprint is een plant: hoe meer aantekeningen, hoe hoger hij groeit. Had ik een We Love Web college in die sprint, dan krijgt hij een bloem. Sprints die nog moeten komen zijn zaadjes.</p>
+			<p>Nu aan het groeien: <a href="semester-3/sprint-17-user-needs.html">Sprint 17 · User Needs</a></p>
+		</header>
 
-    <section class="semester" id="semester-1" aria-labelledby="sem-1">
-      <h2 id="sem-1"><span>Semester 1</span> Static Web <small>2025–2026</small></h2>
-      <ol class="bedden">
-        <li class="bed geoogst">
-          <a href="semester-1/sprint-01-your-tribe.html">
-            <span class="plant" style="--groei: 13" aria-hidden="true"></span>
-            <span class="nummer">01</span>
-            <span class="naam">Your Tribe<small>1 sep – 19 sep 2025</small></span>
-            <span class="tel">13 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-1/sprint-02-the-client.html">
-            <span class="plant" style="--groei: 9" aria-hidden="true"></span>
-            <span class="nummer">02</span>
-            <span class="naam">The Client<small>22 sep – 10 okt 2025</small></span>
-            <span class="tel">9 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-1/sprint-03-all-human.html">
-            <span class="plant" style="--groei: 9" aria-hidden="true"></span>
-            <span class="nummer">03</span>
-            <span class="naam">All Human<small>13 okt – 31 okt 2025</small></span>
-            <span class="tel">9 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Midterm assessments</li>
-        <li class="bed geoogst">
-          <a href="semester-1/sprint-04-look-and-feel.html">
-            <span class="plant" style="--groei: 10" aria-hidden="true"></span>
-            <span class="nummer">04</span>
-            <span class="naam">Look and Feel<small>10 nov – 28 nov 2025</small></span>
-            <span class="tel">10 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-1/sprint-05-fix-the-flow.html">
-            <span class="plant" style="--groei: 6" aria-hidden="true"></span>
-            <span class="nummer">05</span>
-            <span class="naam">Fix the Flow<small>1 dec – 19 dec 2025</small></span>
-            <span class="tel">6 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Kerstvakantie</li>
-        <li class="bed geoogst">
-          <a href="semester-1/sprint-06-the-startup.html">
-            <span class="plant" style="--groei: 6" aria-hidden="true"></span>
-            <span class="nummer">06</span>
-            <span class="naam">The Startup<small>5 jan – 23 jan 2026</small></span>
-            <span class="tel">6 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Endterm assessments</li>
-      </ol>
-    </section>
+		<section id="semester-1" class="garden semester-1">
+			<h2>Semester 1 <small>Static Web · 2025–2026</small></h2>
+			<ol>
+				<li style="--notes: 13; --lectures: 1">
+					<a href="semester-1/sprint-01-your-tribe.html">
+						<strong>1 · Your Tribe</strong>
+						<small>13 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 9; --lectures: 1">
+					<a href="semester-1/sprint-02-the-client.html">
+						<strong>2 · The Client</strong>
+						<small>9 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 9; --lectures: 1">
+					<a href="semester-1/sprint-03-all-human.html">
+						<strong>3 · All Human</strong>
+						<small>9 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li>Midterm</li>
+				<li style="--notes: 10; --lectures: 1">
+					<a href="semester-1/sprint-04-look-and-feel.html">
+						<strong>4 · Look and Feel</strong>
+						<small>10 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 6; --lectures: 1">
+					<a href="semester-1/sprint-05-fix-the-flow.html">
+						<strong>5 · Fix the Flow</strong>
+						<small>6 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li>Kerstvakantie</li>
+				<li style="--notes: 6; --lectures: 1">
+					<a href="semester-1/sprint-06-the-startup.html">
+						<strong>6 · The Startup</strong>
+						<small>6 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li>Endterm</li>
+			</ol>
+		</section>
 
-    <section class="semester" id="semester-2" aria-labelledby="sem-2">
-      <h2 id="sem-2"><span>Semester 2</span> Data-Driven Web <small>2025–2026</small></h2>
-      <ol class="bedden">
-        <li class="bed geoogst">
-          <a href="semester-2/sprint-07-connect-your-tribe.html">
-            <span class="plant" style="--groei: 5" aria-hidden="true"></span>
-            <span class="nummer">07</span>
-            <span class="naam">Connect Your Tribe<small>2 feb – 20 feb 2026</small></span>
-            <span class="tel">5 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Voorjaarsvakantie</li>
-        <li class="bed geoogst">
-          <a href="semester-2/sprint-08-server-side-rendering.html">
-            <span class="plant" style="--groei: 6" aria-hidden="true"></span>
-            <span class="nummer">08</span>
-            <span class="naam">Server-Side Rendering<small>2 mrt – 13 mrt 2026</small></span>
-            <span class="tel">6 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-2/sprint-09-the-web-is-for-everyone.html">
-            <span class="plant" style="--groei: 5" aria-hidden="true"></span>
-            <span class="nummer">09</span>
-            <span class="naam">The Web is for Everyone<small>16 mrt – 3 apr 2026</small></span>
-            <span class="tel">5 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Midterm assessments</li>
-        <li class="bed geoogst">
-          <a href="semester-2/sprint-10-user-experience.html">
-            <span class="plant" style="--groei: 2" aria-hidden="true"></span>
-            <span class="nummer">10</span>
-            <span class="naam">User Experience<small>13 apr – 8 mei 2026</small></span>
-            <span class="tel">2 aantekeningen</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-2/sprint-11-pleasurable-ui.html">
-            <span class="plant" style="--groei: 1" aria-hidden="true"></span>
-            <span class="nummer">11</span>
-            <span class="naam">Pleasurable UI<small>11 mei – 29 mei 2026</small></span>
-            <span class="tel">1 aantekening · 1 college</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-2/sprint-12-proof-of-concept.html">
-            <span class="plant" style="--groei: 2" aria-hidden="true"></span>
-            <span class="nummer">12</span>
-            <span class="naam">Proof of Concept<small>1 jun – 19 jun 2026</small></span>
-            <span class="tel">2 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Endterm assessments, expo en zomervakantie</li>
-      </ol>
-    </section>
+		<section id="semester-2" class="garden semester-2">
+			<h2>Semester 2 <small>Data-Driven Web · 2025–2026</small></h2>
+			<ol>
+				<li style="--notes: 5; --lectures: 1">
+					<a href="semester-2/sprint-07-connect-your-tribe.html">
+						<strong>7 · Connect Your Tribe</strong>
+						<small>5 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li>Voorjaarsvakantie</li>
+				<li style="--notes: 6; --lectures: 1">
+					<a href="semester-2/sprint-08-server-side-rendering.html">
+						<strong>8 · Server-Side Rendering</strong>
+						<small>6 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 5; --lectures: 1">
+					<a href="semester-2/sprint-09-the-web-is-for-everyone.html">
+						<strong>9 · The Web is for Everyone</strong>
+						<small>5 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li>Midterm</li>
+				<li style="--notes: 2; --lectures: 0">
+					<a href="semester-2/sprint-10-user-experience.html">
+						<strong>10 · User Experience</strong>
+						<small>2 aantekeningen</small>
+					</a>
+				</li>
+				<li style="--notes: 1; --lectures: 1">
+					<a href="semester-2/sprint-11-pleasurable-ui.html">
+						<strong>11 · Pleasurable UI</strong>
+						<small>1 aantekening · 1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 2; --lectures: 1">
+					<a href="semester-2/sprint-12-proof-of-concept.html">
+						<strong>12 · Proof of Concept</strong>
+						<small>2 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li>Zomervakantie</li>
+			</ol>
+		</section>
 
-    <section class="semester" id="semester-3" aria-labelledby="sem-3">
-      <h2 id="sem-3"><span>Semester 3</span> Workflow, Tooling & Frameworks <small>2026–2027</small></h2>
-      <ol class="bedden">
-        <li class="bed geoogst">
-          <a href="semester-3/sprint-13-your-tribe-for-life.html">
-            <span class="plant" style="--groei: 6" aria-hidden="true"></span>
-            <span class="nummer">13</span>
-            <span class="naam">Your Tribe for Life<small>31 aug – 18 sep 2026</small></span>
-            <span class="tel">6 aantekeningen · 1 college</span>
-          </a>
-        </li>
-        <li class="bed geoogst">
-          <a href="semester-3/sprint-14-lose-your-head.html">
-            <span class="plant" style="--groei: 1" aria-hidden="true"></span>
-            <span class="nummer">14</span>
-            <span class="naam">Lose Your Head<small>21 sep – 9 okt 2026</small></span>
-            <span class="tel">1 aantekening · 1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Herfstvakantie</li>
-        <li class="bed geoogst">
-          <a href="semester-3/sprint-15-dont-repeat-yourself.html">
-            <span class="plant zaad" aria-hidden="true"></span>
-            <span class="nummer">15</span>
-            <span class="naam">Don't Repeat Yourself<small>19 okt – 30 okt 2026</small></span>
-            <span class="tel">1 college</span>
-          </a>
-        </li>
-        <li class="pauze">Midterm assessments</li>
-        <li class="bed geoogst">
-          <a href="semester-3/sprint-16-choices-choices.html">
-            <span class="plant zaad" aria-hidden="true"></span>
-            <span class="nummer">16</span>
-            <span class="naam">Choices, Choices<small>9 nov – 27 nov 2026</small></span>
-            <span class="tel">1 college</span>
-          </a>
-        </li>
-        <li class="bed groeit">
-          <a href="semester-3/sprint-17-user-needs.html">
-            <span class="plant zaad" aria-hidden="true"></span>
-            <span class="nummer">17</span>
-            <span class="naam">User Needs<small>30 nov – 18 dec 2026</small></span>
-            <span class="tel">nog leeg <b>groeit nu</b></span>
-          </a>
-        </li>
-        <li class="pauze">Kerstvakantie</li>
-        <li class="bed zaadje">
-          <a href="semester-3/sprint-18-release-candidate.html">
-            <span class="plant zaad" aria-hidden="true"></span>
-            <span class="nummer">18</span>
-            <span class="naam">Release Candidate<small>4 jan – 22 jan 2027</small></span>
-            <span class="tel"></span>
-          </a>
-        </li>
-        <li class="pauze">Endterm assessments</li>
-      </ol>
-    </section>
+		<section id="semester-3" class="garden semester-3">
+			<h2>Semester 3 <small>Workflow, Tooling & Frameworks · 2026–2027</small></h2>
+			<ol>
+				<li style="--notes: 6; --lectures: 1">
+					<a href="semester-3/sprint-13-your-tribe-for-life.html">
+						<strong>13 · Your Tribe for Life</strong>
+						<small>6 aantekeningen · 1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 1; --lectures: 1">
+					<a href="semester-3/sprint-14-lose-your-head.html">
+						<strong>14 · Lose Your Head</strong>
+						<small>1 aantekening · 1 college</small>
+					</a>
+				</li>
+				<li>Herfstvakantie</li>
+				<li style="--notes: 0; --lectures: 1">
+					<a href="semester-3/sprint-15-dont-repeat-yourself.html">
+						<strong>15 · Don’t Repeat Yourself</strong>
+						<small>1 college</small>
+					</a>
+				</li>
+				<li>Midterm</li>
+				<li style="--notes: 0; --lectures: 1">
+					<a href="semester-3/sprint-16-choices-choices.html">
+						<strong>16 · Choices, Choices</strong>
+						<small>1 college</small>
+					</a>
+				</li>
+				<li style="--notes: 0; --lectures: 0">
+					<a href="semester-3/sprint-17-user-needs.html" class="current">
+						<strong>17 · User Needs</strong>
+						<small>groeit nu</small>
+					</a>
+				</li>
+				<li>Kerstvakantie</li>
+				<li style="--notes: 0; --lectures: 0">
+					<a href="semester-3/sprint-18-release-candidate.html">
+						<strong>18 · Release Candidate</strong>
+						<small>nog te zaaien</small>
+					</a>
+				</li>
+				<li>Endterm</li>
+			</ol>
+		</section>
 
-    <section class="semester" id="semester-4" aria-labelledby="sem-4">
-      <h2 id="sem-4"><span>Semester 4</span> Meesterproef <small>2026–2027</small></h2>
-      <ol class="bedden">
-        <li class="bed zaadje">
-          <a href="semester-4/sprint-19-free-space.html">
-            <span class="plant zaad" aria-hidden="true"></span>
-            <span class="nummer">19</span>
-            <span class="naam">Free Space<small>1 feb – 2 apr 2027</small></span>
-            <span class="tel"></span>
-          </a>
-        </li>
-        <li class="bed zaadje">
-          <a href="semester-4/sprint-20-final-sprint.html">
-            <span class="plant zaad" aria-hidden="true"></span>
-            <span class="nummer">20</span>
-            <span class="naam">Final Sprint<small>12 apr – 11 jun 2027</small></span>
-            <span class="tel"></span>
-          </a>
-        </li>
-        <li class="pauze">Endterm, expo en diploma-uitreiking</li>
-      </ol>
-    </section>
+		<section id="semester-4" class="garden semester-4">
+			<h2>Semester 4 <small>Meesterproef · 2026–2027</small></h2>
+			<ol>
+				<li style="--notes: 0; --lectures: 0">
+					<a href="semester-4/sprint-19-free-space.html">
+						<strong>19 · Free Space</strong>
+						<small>nog te zaaien</small>
+					</a>
+				</li>
+				<li style="--notes: 0; --lectures: 0">
+					<a href="semester-4/sprint-20-final-sprint.html">
+						<strong>20 · Final Sprint</strong>
+						<small>nog te zaaien</small>
+					</a>
+				</li>
+				<li>Diploma</li>
+			</ol>
+		</section>
 
-    <section class="los" aria-labelledby="laatst-kop">
-      <h2 id="laatst-kop">Laatst geplant</h2>
-      <ul class="laatst">
-        <li><a href="semester-3/sprint-14-lose-your-head.html#2026-09-21-dag">Vragenlijst / Zelftest semester 3</a> <span>21 september 2026 · sprint 14</span></li>
-        <li><a href="semester-3/sprint-13-your-tribe-for-life.html#2026-09-18-dag">Learning Journal – Sprintreflectie en Living Standards</a> <span>18 september 2026 · sprint 13</span></li>
-        <li><a href="semester-3/sprint-13-your-tribe-for-life.html#2026-09-16-dag">Learning Journal – Codeconventies</a> <span>16 september 2026 · sprint 13</span></li>
-        <li><a href="semester-3/sprint-13-your-tribe-for-life.html#2026-09-14-dag">Learning Journal – SvelteKit en Directus</a> <span>14 september 2026 · sprint 13</span></li>
-      </ul>
-    </section>
+		<section>
+			<h2>Laatst geplant</h2>
+			<ul>
+				<li><a href="semester-3/sprint-14-lose-your-head.html#entry-2026-09-21">Vragenlijst / Zelftest semester 3</a> <small><time datetime="2026-09-21">21 sep 2026</time> · sprint 14</small></li>
+				<li><a href="semester-3/sprint-13-your-tribe-for-life.html#entry-2026-09-18">Learning Journal – Sprintreflectie en Living Standards</a> <small><time datetime="2026-09-18">18 sep 2026</time> · sprint 13</small></li>
+				<li><a href="semester-3/sprint-13-your-tribe-for-life.html#entry-2026-09-16">Learning Journal – Codeconventies</a> <small><time datetime="2026-09-16">16 sep 2026</time> · sprint 13</small></li>
+				<li><a href="semester-3/sprint-13-your-tribe-for-life.html#entry-2026-09-14">Learning Journal – SvelteKit en Directus</a> <small><time datetime="2026-09-14">14 sep 2026</time> · sprint 13</small></li>
+			</ul>
+		</section>
 
-    <section class="los" aria-labelledby="onderwerp-kop">
-      <h2 id="onderwerp-kop">Rondlopen per onderwerp</h2>
-      <p class="onderwerpen">
-        <a href="onderwerpen.html#toegankelijkheid">Toegankelijkheid <span>15</span></a>
-        <a href="onderwerpen.html#css">CSS & layout <span>22</span></a>
-        <a href="onderwerpen.html#html">HTML & formulieren <span>17</span></a>
-        <a href="onderwerpen.html#javascript">JavaScript <span>24</span></a>
-        <a href="onderwerpen.html#data">Data & server <span>21</span></a>
-        <a href="onderwerpen.html#ontwerp">Ontwerp & UX <span>24</span></a>
-        <a href="onderwerpen.html#animatie">Animatie & interactie <span>2</span></a>
-        <a href="onderwerpen.html#performance">Performance <span>3</span></a>
-        <a href="onderwerpen.html#werkwijze">Samenwerken & werkwijze <span>18</span></a>
-        <a href="onderwerpen.html#frameworks">Frameworks <span>5</span></a>
-        <a href="onderwerpen.html#reflectie">Reflectie & zelftests <span>4</span></a>
-      </p>
-    </section>
+		<section>
+			<h2>Rondlopen per onderwerp</h2>
+			<p class="topics">
+				<a href="topics.html#accessibility">Toegankelijkheid <small>15</small></a>
+				<a href="topics.html#css">CSS & layout <small>22</small></a>
+				<a href="topics.html#html">HTML & formulieren <small>17</small></a>
+				<a href="topics.html#javascript">JavaScript <small>24</small></a>
+				<a href="topics.html#data">Data & server <small>21</small></a>
+				<a href="topics.html#design">Ontwerp & UX <small>24</small></a>
+				<a href="topics.html#animation">Animatie & interactie <small>2</small></a>
+				<a href="topics.html#performance">Performance <small>3</small></a>
+				<a href="topics.html#workflow">Samenwerken & werkwijze <small>18</small></a>
+				<a href="topics.html#frameworks">Frameworks <small>5</small></a>
+				<a href="topics.html#reflection">Reflectie & zelftests <small>4</small></a>
+			</p>
+		</section>
 
-    <section class="los" aria-labelledby="kiem-kop">
-      <h2 id="kiem-kop">Kiemplantjes</h2>
-      <p>Kleine experimenten om iets uit te proberen.</p>
-      <ul class="kiem">
-        <li><a href="css-mod.html">mod()</a> <span>CSS 2026</span></li>
-        <li><a href="css-rex.html">rex</a> <span>CSS 2026</span></li>
-        <li><a href="css-seeking.html">:seeking</a> <span>CSS 2026</span></li>
-        <li><a href="leesbare-teksten.html">Leesbare teksten</a> <span>typografie</span></li>
-        <li><a href="mediaquery.html">Media queries</a> <span>responsive</span></li>
-        <li><a href="responsiveimages.html">Responsive images</a> <span>performance</span></li>
-        <li><a href="inputs.html">Telefoon input</a> <span>formulieren</span></li>
-        <li><a href="validatie.html">Validatie</a> <span>formulieren</span></li>
-        <li><a href="font.html">Zelfgemaakt font</a> <span>typografie</span></li>
-        <li><a href="ux.html">UX</a> <span>ontwerp</span></li>
-      </ul>
-    </section>
+		<section>
+			<h2>Kiemplantjes</h2>
+			<p>Kleine experimenten om iets uit te proberen.</p>
+			<ul>
+				<li><a href="css-mod.html">mod()</a> <small>CSS 2026</small></li>
+				<li><a href="css-rex.html">rex</a> <small>CSS 2026</small></li>
+				<li><a href="css-seeking.html">:seeking</a> <small>CSS 2026</small></li>
+				<li><a href="leesbare-teksten.html">Leesbare teksten</a> <small>typografie</small></li>
+				<li><a href="mediaquery.html">Media queries</a> <small>responsive</small></li>
+				<li><a href="responsiveimages.html">Responsive images</a> <small>performance</small></li>
+				<li><a href="inputs.html">Telefoon input</a> <small>formulieren</small></li>
+				<li><a href="validatie.html">Validatie</a> <small>formulieren</small></li>
+				<li><a href="font.html">Zelfgemaakt font</a> <small>typografie</small></li>
+				<li><a href="ux.html">UX</a> <small>ontwerp</small></li>
+			</ul>
+		</section>
 
-    <p class="noot">
-      De sprints komen van <a href="https://programma.fdnd.nl/">programma.fdnd.nl</a>. Dat programma
-      laat het jaar 2026–2027 zien, de data van semester 1 en 2 (2025–2026) heb ik daarom
-      teruggerekend met mijn eigen journal.
-    </p>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+		<p><small>De sprints komen van <a href="https://programma.fdnd.nl/">programma.fdnd.nl</a>. Dat laat het jaar 2026–2027 zien, de data van semester 1 en 2 heb ik teruggerekend met mijn eigen journal.</small></p>
+	</main>
+
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

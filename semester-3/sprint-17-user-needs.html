@@ -1,44 +1,57 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 17 · User Needs – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 17 · User Needs – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-3">Semester 3 · Workflow, Tooling & Frameworks</a></p>
-    <h1><span class="nummer">Sprint 17</span> User Needs</h1>
-    <p class="meta">
-      <span class="status groeit">groeit nu</span>
-      <span>30 nov – 18 dec 2026</span>
-      <span>0 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/workflow-tooling-frameworks/user-needs">sprint op programma.fdnd.nl</a>
-    </p>
+	<main class="semester-3">
+		<header style="--notes: 0; --lectures: 0">
+			<p><a href="../index.html#semester-3">Semester 3 · Workflow, Tooling & Frameworks</a></p>
+			<h1><small>Sprint 17</small> User Needs</h1>
+			<p><strong>groeit nu</strong> · <time datetime="2026-11-30">30 nov</time> – <time datetime="2026-12-18">18 dec 2026</time> · 0 aantekeningen · <a href="https://programma.fdnd.nl/workflow-tooling-frameworks/user-needs">Sprint 17 op programma.fdnd.nl</a></p>
+		</header>
 
-    <h2 class="sectie">Daily journal</h2>
-    <p class="leeg">Nog geen aantekeningen in deze sprint. Deze sprint loopt nu, dus hier komt nog wat bij.</p>
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-3/sprint-16-choices-choices.html"><span>vorige</span> Sprint 16 · Choices, Choices</a>
-      <a class="volgende" href="../semester-3/sprint-18-release-candidate.html"><span>volgende</span> Sprint 18 · Release Candidate</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+			<p>Nog geen aantekeningen in deze sprint. Hij loopt nu, dus hier komt nog wat bij.</p>
+		</section>
+
+		<nav>
+			<a href="../semester-3/sprint-16-choices-choices.html"><small>vorige</small> Sprint 16 · Choices, Choices</a>
+			<a href="../semester-3/sprint-18-release-candidate.html"><small>volgende</small> Sprint 18 · Release Candidate</a>
+		</nav>
+	</main>
+
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

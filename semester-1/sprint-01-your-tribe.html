@@ -1,195 +1,214 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 1 · Your Tribe – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 1 · Your Tribe – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
-    <h1><span class="nummer">Sprint 1</span> Your Tribe</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>1 sep – 19 sep 2025</span>
-      <span>13 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/static-web/your-tribe">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">Visitekaartje, squadpage en mijn eerste HTML, CSS en JavaScript.</p>
+	<main class="semester-1">
+		<header style="--notes: 13; --lectures: 1">
+			<p><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
+			<h1><small>Sprint 1</small> Your Tribe</h1>
+			<p><strong>geoogst</strong> · <time datetime="2025-09-01">1 sep</time> – <time datetime="2025-09-19">19 sep 2025</time> · 13 aantekeningen · <a href="https://programma.fdnd.nl/static-web/your-tribe">Sprint 1 op programma.fdnd.nl</a></p>
+			<p>Visitekaartje, squadpage en mijn eerste HTML, CSS en JavaScript.</p>
+		</header>
 
-    <aside class="colleges" aria-labelledby="wlw-kop">
-      <h2 id="wlw-kop">We Love Web in deze sprint</h2>
-      <ul>
-        <li><a href="../we love web.html#tolga">Tolga</a> <span>12 september</span></li>
-      </ul>
-    </aside>
+		<aside>
+			<h2>We Love Web in deze sprint</h2>
+			<ul>
+				<li><a href="../we-love-web.html#lecture-tolga">Tolga</a> <small><time datetime="2025-09-12">12 september</time></small></li>
+			</ul>
+		</aside>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2025-09-01-dag">
+			<article id="entry-2025-09-01">
+				<h3>Maandag 1 september 2025</h3>
+				<ul>
+					<li>Uitleg gekregen over de opleiding en kennismaking met iedereen.</li>
+					<li>Foto gemaakt.</li>
+					<li>Eerste visitekaartje ontworpen.</li>
+				</ul>
+			</article>
 
-        <h3>Maandag 1 september 2025</h3>
-        <ul>
-          <li>Uitleg gekregen over de opleiding en kennismaking met iedereen.</li>
-          <li>Foto gemaakt.</li>
-          <li>Eerste visitekaartje ontworpen.</li>
-        </ul>
-      </article>
+			<article id="entry-2025-09-02">
+				<h3>Dinsdag 2 september 2025</h3>
+				<ul>
+					<li>College gevolgd over CSS.</li>
+					<li>Geleerd hoe CSS werkt en hoe ik het kan toepassen.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#css">CSS & layout</a>
+				</footer>
+			</article>
 
-      <article id="2025-09-02-dag">
+			<article id="entry-2025-09-03">
+				<h3>Woensdag 3 september 2025</h3>
+				<ul>
+					<li>Nieuwe schetsen gemaakt en ideeën uitgewerkt.</li>
+					<li>Een ander visitekaartje ontworpen en aangepast.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
 
-        <h3>Dinsdag 2 september 2025</h3>
-        <ul>
-          <li>College gevolgd over CSS.</li>
-          <li>Geleerd hoe CSS werkt en hoe ik het kan toepassen.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#css">CSS & layout</a></p>
-      </article>
+			<article id="entry-2025-09-04">
+				<h3>Donderdag 4 september 2025</h3>
+				<ul>
+					<li>Cursus JavaScript gevolgd.</li>
+					<li>Eerste JavaScript toegepast op mijn site.</li>
+					<li>Mijn site afgerond.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+				</footer>
+			</article>
 
-      <article id="2025-09-03-dag">
+			<article id="entry-2025-09-05">
+				<h3>Vrijdag 5 september 2025</h3>
+				<ul>
+					<li>Mijn code laten zien en feedback gekregen.</li>
+					<li>Zelf ook code van anderen gereviewd.</li>
+					<li>Tweedejaars kwamen langs om ons werk te bekijken.</li>
+				</ul>
+			</article>
 
-        <h3>Woensdag 3 september 2025</h3>
-        <ul>
-          <li>Nieuwe schetsen gemaakt en ideeën uitgewerkt.</li>
-          <li>Een ander visitekaartje ontworpen en aangepast.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
+			<article id="entry-2025-09-08">
+				<h3>Maandag 8 september 2025</h3>
+				<ul>
+					<li>We zijn in groepen gezet.</li>
+					<li>Een eerste schets gemaakt voor de squadpage.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
 
-      <article id="2025-09-04-dag">
+			<article id="entry-2025-09-09">
+				<h3>Dinsdag 9 september 2025</h3>
+				<ul>
+					<li>Uitleg gekregen over CSS Grid.</li>
+					<li>Geoefend met Grid en de basis toegepast.</li>
+				</ul>
 
-        <h3>Donderdag 4 september 2025</h3>
-        <ul>
-          <li>Cursus JavaScript gevolgd.</li>
-          <li>Eerste JavaScript toegepast op mijn site.</li>
-          <li>Mijn site afgerond.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a></p>
-      </article>
+				<h4>Daily Checkout</h4>
+				<ol>
+					<li><strong>Verschil Flexbox / Grid:</strong> Flexbox = één richting, Grid = twee richtingen.</li>
+					<li><strong>Default layout:</strong> block of inline flow layout.</li>
+					<li><strong>Welke layout modes gebruik ik?</strong> Grid voor structuur, Flex voor componenten.</li>
+				</ol>
+				<footer>
+					<a href="../topics.html#css">CSS & layout</a>
+					<a href="../topics.html#frameworks">Frameworks</a>
+				</footer>
+			</article>
 
-      <article id="2025-09-05-dag">
+			<article id="entry-2025-09-10">
+				<h3>Woensdag 10 september 2025</h3>
+				<ul>
+					<li>Workshop responsive design gevolgd.</li>
+					<li>Breakdownschets gemaakt voor responsive design.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
 
-        <h3>Vrijdag 5 september 2025</h3>
-        <ul>
-          <li>Mijn code laten zien en feedback gekregen.</li>
-          <li>Zelf ook code van anderen gereviewd.</li>
-          <li>Tweedejaars kwamen langs om ons werk te bekijken.</li>
-        </ul>
-      </article>
+			<article id="entry-2025-09-11">
+				<h3>Donderdag 11 september 2025</h3>
+				<ul>
+					<li>Learning Programming gehad.</li>
+					<li>Geoefend met JavaScript.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+				</footer>
+			</article>
 
-      <article id="2025-09-08-dag">
+			<article id="entry-2025-09-12">
+				<h3>Vrijdag 12 september 2025</h3>
+				<ul>
+					<li>HTML code review gedaan.</li>
+					<li>Feedback gekregen over semantische HTML.</li>
+					<li>Eigen code laten reviewen.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#html">HTML & formulieren</a>
+				</footer>
+			</article>
 
-        <h3>Maandag 8 september 2025</h3>
-        <ul>
-          <li>We zijn in groepen gezet.</li>
-          <li>Een eerste schets gemaakt voor de squadpage.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
+			<article id="entry-2025-09-15">
+				<h3>Maandag 15 september 2025</h3>
+				<ul>
+					<li>Nieuwe decaan gesproken.</li>
+					<li>Hoe je werk toevoegt aan Portflow besproken.</li>
+					<li>Visuele hiërarchie behandeld.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
 
-      <article id="2025-09-09-dag">
+			<article id="entry-2025-09-16">
+				<h3>Dinsdag 16 september 2025</h3>
+				<ul>
+					<li>Nieuwe breakdownschets gemaakt.</li>
+					<li>Figma ontwerpen uitgewerkt.</li>
+					<li>Ontwerp gekozen.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+				</footer>
+			</article>
 
-        <h3>Dinsdag 9 september 2025</h3>
-        <ul>
-          <li>Uitleg gekregen over CSS Grid.</li>
-          <li>Geoefend met Grid en de basis toegepast.</li>
-        </ul>
+			<article id="entry-2025-09-17">
+				<h3>Woensdag 17 september 2025</h3>
+				<ul>
+					<li>Readme-pagina gemaakt.</li>
+					<li>Geleerd waarom samenwerken aan één pagina niet efficiënt is.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+				</footer>
+			</article>
+		</section>
 
-        <h4>Daily Checkout</h4>
-        <ol>
-          <li><strong>Verschil Flexbox / Grid:</strong> Flexbox = één richting, Grid = twee richtingen.</li>
-          <li><strong>Default layout:</strong> block of inline flow layout.</li>
-          <li><strong>Welke layout modes gebruik ik?</strong> Grid voor structuur, Flex voor componenten.</li>
-        </ol>
-        <p class="tags"><a href="../onderwerpen.html#css">CSS & layout</a><a href="../onderwerpen.html#frameworks">Frameworks</a></p>
-      </article>
+		<nav>
+			
+			<a href="../semester-1/sprint-02-the-client.html"><small>volgende</small> Sprint 2 · The Client</a>
+		</nav>
+	</main>
 
-      <article id="2025-09-10-dag">
-
-        <h3>Woensdag 10 september 2025</h3>
-        <ul>
-          <li>Workshop responsive design gevolgd.</li>
-          <li>Breakdownschets gemaakt voor responsive design.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
-
-      <article id="2025-09-11-dag">
-
-        <h3>Donderdag 11 september 2025</h3>
-        <ul>
-          <li>Learning Programming gehad.</li>
-          <li>Geoefend met JavaScript.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a></p>
-      </article>
-
-      <article id="2025-09-12-dag">
-
-        <h3>Vrijdag 12 september 2025</h3>
-        <ul>
-          <li>HTML code review gedaan.</li>
-          <li>Feedback gekregen over semantische HTML.</li>
-          <li>Eigen code laten reviewen.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#html">HTML & formulieren</a></p>
-      </article>
-
-      <article id="2025-09-15-dag">
-
-        <h3>Maandag 15 september 2025</h3>
-        <ul>
-          <li>Nieuwe decaan gesproken.</li>
-          <li>Hoe je werk toevoegt aan Portflow besproken.</li>
-          <li>Visuele hiërarchie behandeld.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
-
-      <article id="2025-09-16-dag">
-
-        <h3>Dinsdag 16 september 2025</h3>
-        <ul>
-          <li>Nieuwe breakdownschets gemaakt.</li>
-          <li>Figma ontwerpen uitgewerkt.</li>
-          <li>Ontwerp gekozen.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a></p>
-      </article>
-
-      <article id="2025-09-17-dag">
-
-        <h3>Woensdag 17 september 2025</h3>
-        <ul>
-          <li>Readme-pagina gemaakt.</li>
-          <li>Geleerd waarom samenwerken aan één pagina niet efficiënt is.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a></p>
-      </article>
-
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <span></span>
-      <a class="volgende" href="../semester-1/sprint-02-the-client.html"><span>volgende</span> Sprint 2 · The Client</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

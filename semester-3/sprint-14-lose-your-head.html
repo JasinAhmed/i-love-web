@@ -1,247 +1,259 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 14 · Lose Your Head – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 14 · Lose Your Head – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-3">Semester 3 · Workflow, Tooling & Frameworks</a></p>
-    <h1><span class="nummer">Sprint 14</span> Lose Your Head</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>21 sep – 9 okt 2026</span>
-      <span>1 aantekening</span>
-      <a href="https://programma.fdnd.nl/workflow-tooling-frameworks/lose-your-head">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">Zelftest van semester 3.</p>
+	<main class="semester-3">
+		<header style="--notes: 1; --lectures: 1">
+			<p><a href="../index.html#semester-3">Semester 3 · Workflow, Tooling & Frameworks</a></p>
+			<h1><small>Sprint 14</small> Lose Your Head</h1>
+			<p><strong>geoogst</strong> · <time datetime="2026-09-21">21 sep</time> – <time datetime="2026-10-09">9 okt 2026</time> · 1 aantekening · <a href="https://programma.fdnd.nl/workflow-tooling-frameworks/lose-your-head">Sprint 14 op programma.fdnd.nl</a></p>
+			<p>Zelftest van semester 3.</p>
+		</header>
 
-    <aside class="colleges" aria-labelledby="wlw-kop">
-      <h2 id="wlw-kop">We Love Web in deze sprint</h2>
-      <ul>
-        <li><a href="../we love web.html#werktijden-nl">Werktijden.nl</a> <span>2 oktober</span></li>
-      </ul>
-    </aside>
+		<aside>
+			<h2>We Love Web in deze sprint</h2>
+			<ul>
+				<li><a href="../we-love-web.html#lecture-werktijden-nl">Werktijden.nl</a> <small><time datetime="2026-10-02">2 oktober</time></small></li>
+			</ul>
+		</aside>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2026-09-21-dag">
+			<article id="entry-2026-09-21">
+				<h3>Maandag 21 september 2026</h3>
+				<h4>Vragenlijst / Zelftest semester 3</h4>
 
-        <h3>Maandag 21 september 2026</h3>
-        <h4>Vragenlijst / Zelftest semester 3</h4>
+				<p>
+					Vandaag heb ik een zelftest ingevuld over mijn kennis en vaardigheden.
+				</p>
 
-        <p>
-          Vandaag heb ik een zelftest ingevuld over mijn kennis en vaardigheden.
-        </p>
+				<h5>Beoordeling</h5>
+				<ul>
+					<li>
+						<strong>0 punten 🫣:</strong>
+						Ik ben hier nog niet aan toe gekomen.
+					</li>
+					<li>
+						<strong>1 punt 😅:</strong>
+						Ik heb hiermee geëxperimenteerd, maar ik weet nog niet goed wat dit is.
+					</li>
+					<li>
+						<strong>2 punten 🤓:</strong>
+						Ik begrijp dit, maar ik kan het nog niet (helemaal) zelfstandig toepassen.
+					</li>
+					<li>
+						<strong>3 punten 🍰:</strong>
+						I got this.
+					</li>
+				</ul>
 
-        <h5>Beoordeling</h5>
-        <ul>
-          <li>
-            <strong>0 punten 🫣:</strong>
-            Ik ben hier nog niet aan toe gekomen.
-          </li>
-          <li>
-            <strong>1 punt 😅:</strong>
-            Ik heb hiermee geëxperimenteerd, maar ik weet nog niet goed wat dit is.
-          </li>
-          <li>
-            <strong>2 punten 🤓:</strong>
-            Ik begrijp dit, maar ik kan het nog niet (helemaal) zelfstandig toepassen.
-          </li>
-          <li>
-            <strong>3 punten 🍰:</strong>
-            I got this.
-          </li>
-        </ul>
+				<h5>Mijn zelfinschatting</h5>
+				<ol>
+					<li>
+						Ik begrijp JavaScript-fundamenten (variabelen, functies, arrays,
+						objecten, loops).
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik begrijp gevorderde JavaScript-concepten (destructuring,
+						promises, callbacks, closures).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik weet wat TypeScript toevoegt aan JavaScript en kan basale
+						type-annotaties lezen.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan mijn eigen code debuggen in de context van SvelteKit.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan data ophalen van een REST API (zoals Directus) en
+						verwerken in mijn project.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan data opslaan in een database (zoals Directus) via het
+						SvelteKit framework.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik begrijp hoe file-based routing werkt binnen SvelteKit.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan URL driven development toepassen op mijn project.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan unieke layouts bouwen die DRY zijn.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan herbruikbare componenten bouwen en die met props configureren.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan nadenken over de opbouw van een component library /
+						design system (herbruikbaarheid, consistentie).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan beargumenteren waarom een bepaalde techstack
+						(bijv. SvelteKit vs. React) past bij een project
+						(UX/DX/CX-afwegingen).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan een informatiearchitectuur opzetten en overbrengen aan anderen.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik weet wat build tools en linters zijn en ik kan ze gericht inzetten.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan responsive afbeeldingen toepassen
+						(bijv. srcset/sizes of art direction).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan "the new responsive" toepassen: componentgebaseerd
+						responsive ontwerpen met container queries in plaats van
+						alleen media queries.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan typografie doordacht toepassen in een webdesign
+						(schaal, leesbaarheid, hiërarchie).
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan compositieprincipes (hiërarchie, ruimte, kleur)
+						toepassen in mijn ontwerp.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan progressive enhancement toepassen
+						(RAPPE: Responsive, Accessible, Performant, Progressively Enhanced).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan animaties toevoegen met CSS en/of een animatiebibliotheek,
+						zoals GSAP, om een interface pleasurable te maken.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan formulieren bouwen met goede validatie,
+						client-side en server-side.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik weet wanneer wel én wanneer niet ARIA toe te passen.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik ken de Core Web Vitals en kan ze meten
+						(bijv. met Lighthouse).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik begrijp het verschil tussen server-side rendering
+						en client-side rendering.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik ontwerp bewust met UI states
+						(loading, error, empty, success) in gedachten.
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik voeg bewust "UI delight" toe: kleine consistente details
+						die de gebruikerservaring leuker maken.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan mijn code laten voldoen aan vastgestelde codeconventies
+						en gitflow, zoals die van FDND Agency.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan git op de terminal gebruiken.
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan issues en pull requests gebruiken volgens een
+						vastgestelde workflow (feature branches, reviews).
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan meewerken in een Scrum/Agile-werkwijze
+						(planning poker, MoSCoW, refinement, sprintplanning, retrospectives).
+						<strong>2 punten 🤓</strong>
+					</li>
+					<li>
+						Ik kan de voortgang van een project inzichtelijk maken
+						(bijv. met een burndown/burnup chart en projectboard).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan een project professioneel opleveren, inclusief
+						documentatie voor overdracht (quality assurance/handover).
+						<strong>1 punt 😅</strong>
+					</li>
+					<li>
+						Ik kan een project live zetten via een hostingdienst
+						(zoals Netlify) en begrijp de basis van DNS.
+						<strong>2 punten 🤓</strong>
+					</li>
+				</ol>
+				<footer>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+					<a href="../topics.html#frameworks">Frameworks</a>
+					<a href="../topics.html#javascript">JavaScript</a>
+				</footer>
+			</article>
+		</section>
 
-        <h5>Mijn zelfinschatting</h5>
-        <ol>
-          <li>
-            Ik begrijp JavaScript-fundamenten (variabelen, functies, arrays,
-            objecten, loops).
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik begrijp gevorderde JavaScript-concepten (destructuring,
-            promises, callbacks, closures).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik weet wat TypeScript toevoegt aan JavaScript en kan basale
-            type-annotaties lezen.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan mijn eigen code debuggen in de context van SvelteKit.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan data ophalen van een REST API (zoals Directus) en
-            verwerken in mijn project.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan data opslaan in een database (zoals Directus) via het
-            SvelteKit framework.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik begrijp hoe file-based routing werkt binnen SvelteKit.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan URL driven development toepassen op mijn project.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan unieke layouts bouwen die DRY zijn.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan herbruikbare componenten bouwen en die met props configureren.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan nadenken over de opbouw van een component library /
-            design system (herbruikbaarheid, consistentie).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan beargumenteren waarom een bepaalde techstack
-            (bijv. SvelteKit vs. React) past bij een project
-            (UX/DX/CX-afwegingen).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan een informatiearchitectuur opzetten en overbrengen aan anderen.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik weet wat build tools en linters zijn en ik kan ze gericht inzetten.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan responsive afbeeldingen toepassen
-            (bijv. srcset/sizes of art direction).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan "the new responsive" toepassen: componentgebaseerd
-            responsive ontwerpen met container queries in plaats van
-            alleen media queries.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan typografie doordacht toepassen in een webdesign
-            (schaal, leesbaarheid, hiërarchie).
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan compositieprincipes (hiërarchie, ruimte, kleur)
-            toepassen in mijn ontwerp.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan progressive enhancement toepassen
-            (RAPPE: Responsive, Accessible, Performant, Progressively Enhanced).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan animaties toevoegen met CSS en/of een animatiebibliotheek,
-            zoals GSAP, om een interface pleasurable te maken.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan formulieren bouwen met goede validatie,
-            client-side en server-side.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik weet wanneer wel én wanneer niet ARIA toe te passen.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik ken de Core Web Vitals en kan ze meten
-            (bijv. met Lighthouse).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik begrijp het verschil tussen server-side rendering
-            en client-side rendering.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik ontwerp bewust met UI states
-            (loading, error, empty, success) in gedachten.
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik voeg bewust "UI delight" toe: kleine consistente details
-            die de gebruikerservaring leuker maken.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan mijn code laten voldoen aan vastgestelde codeconventies
-            en gitflow, zoals die van FDND Agency.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan git op de terminal gebruiken.
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan issues en pull requests gebruiken volgens een
-            vastgestelde workflow (feature branches, reviews).
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan meewerken in een Scrum/Agile-werkwijze
-            (planning poker, MoSCoW, refinement, sprintplanning, retrospectives).
-            <strong>2 punten 🤓</strong>
-          </li>
-          <li>
-            Ik kan de voortgang van een project inzichtelijk maken
-            (bijv. met een burndown/burnup chart en projectboard).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan een project professioneel opleveren, inclusief
-            documentatie voor overdracht (quality assurance/handover).
-            <strong>1 punt 😅</strong>
-          </li>
-          <li>
-            Ik kan een project live zetten via een hostingdienst
-            (zoals Netlify) en begrijp de basis van DNS.
-            <strong>2 punten 🤓</strong>
-          </li>
-        </ol>
-        <p class="tags"><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a><a href="../onderwerpen.html#frameworks">Frameworks</a><a href="../onderwerpen.html#javascript">JavaScript</a></p>
-      </article>
+		<nav>
+			<a href="../semester-3/sprint-13-your-tribe-for-life.html"><small>vorige</small> Sprint 13 · Your Tribe for Life</a>
+			<a href="../semester-3/sprint-15-dont-repeat-yourself.html"><small>volgende</small> Sprint 15 · Don’t Repeat Yourself</a>
+		</nav>
+	</main>
 
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-3/sprint-13-your-tribe-for-life.html"><span>vorige</span> Sprint 13 · Your Tribe for Life</a>
-      <a class="volgende" href="../semester-3/sprint-15-dont-repeat-yourself.html"><span>volgende</span> Sprint 15 · Don't Repeat Yourself</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>

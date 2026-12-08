@@ -1,220 +1,242 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprint 6 · The Startup – I Love Web</title>
-  <link rel="stylesheet" href="../styles/garden.css">
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sprint 6 · The Startup – I Love Web</title>
+	<link rel="stylesheet" href="../styles/garden.css">
+	<script src="../scripts/theme.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+	<script src="../scripts/garden.js" defer></script>
 </head>
 
 <body>
-  <div class="progress-bar"></div>
-  <header class="kop">
-    <a class="logo" href="../index.html">I Love Web</a>
-    <nav aria-label="Tuin">
-      <a href="../index.html" aria-current="page">Tuin</a>
-      <a href="../onderwerpen.html">Onderwerpen</a>
-      <a href="../we love web.html">We Love Web</a>
-    </nav>
-  </header>
+	<header>
+		<a href="../index.html">I Love Web</a>
+		<nav>
+			<ul>
+				<li><a href="../index.html" class="current">Tuin</a></li>
+				<li><a href="../topics.html">Onderwerpen</a></li>
+				<li><a href="../we-love-web.html">We Love Web</a></li>
+			</ul>
+		</nav>
+		<form>
+			<fieldset>
+				<legend>Thema</legend>
+				<label><input type="radio" name="theme" value="light"> Licht</label>
+				<label><input type="radio" name="theme" value="dark"> Donker</label>
+				<label><input type="radio" name="theme" value="light dark" checked> Auto</label>
+			</fieldset>
+		</form>
+	</header>
 
-  <main>
-    <p class="kruimel"><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
-    <h1><span class="nummer">Sprint 6</span> The Startup</h1>
-    <p class="meta">
-      <span class="status geoogst">geoogst</span>
-      <span>5 jan – 23 jan 2026</span>
-      <span>6 aantekeningen</span>
-      <a href="https://programma.fdnd.nl/static-web/the-startup">sprint op programma.fdnd.nl</a>
-    </p>
-    <p class="intro">Animaties ontwerpen, refactoren en CSS tricks.</p>
+	<main class="semester-1">
+		<header style="--notes: 6; --lectures: 1">
+			<p><a href="../index.html#semester-1">Semester 1 · Static Web</a></p>
+			<h1><small>Sprint 6</small> The Startup</h1>
+			<p><strong>geoogst</strong> · <time datetime="2026-01-05">5 jan</time> – <time datetime="2026-01-23">23 jan 2026</time> · 6 aantekeningen · <a href="https://programma.fdnd.nl/static-web/the-startup">Sprint 6 op programma.fdnd.nl</a></p>
+			<p>Animaties ontwerpen, refactoren en CSS tricks.</p>
+		</header>
 
-    <aside class="colleges" aria-labelledby="wlw-kop">
-      <h2 id="wlw-kop">We Love Web in deze sprint</h2>
-      <ul>
-        <li><a href="../we love web.html#marcel-fleuren">Marcel Fleuren (101 Coding Collective)</a> <span>januari 2026, datum niet genoteerd</span></li>
-      </ul>
-    </aside>
+		<aside>
+			<h2>We Love Web in deze sprint</h2>
+			<ul>
+				<li><a href="../we-love-web.html#lecture-marcel-fleuren">Marcel Fleuren (101 Coding Collective)</a> <small>januari 2026, datum niet genoteerd</small></li>
+			</ul>
+		</aside>
 
-    <h2 class="sectie">Daily journal</h2>
-    <div class="journal">
+		<section class="journal">
+			<h2>Daily journal</h2>
 
-      <article id="2026-01-05-dag">
+			<article id="entry-2026-01-05">
+				<h3>Maandag 5 januari 2026</h3>
+				<h4>Wat zijn je goede voornemens voor dit jaar</h4>
+				<ul>
+					<li>Ik wil nieuwe technieken zoals clamp of container queries leren.</li>
+					<li>Feedback vragen aan andere studenten of docenten of gewoon mensen in het algemeen.</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#reflection">Reflectie & zelftests</a>
+				</footer>
+			</article>
 
-        <h3>Maandag 5 januari 2026</h3>
-        <h4>Wat zijn je goede voornemens voor dit jaar</h4>
-        <ul>
-          <li>Ik wil nieuwe technieken zoals clamp of container queries leren.</li>
-          <li>Feedback vragen aan andere studenten of docenten of gewoon mensen in het algemeen.</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#reflectie">Reflectie & zelftests</a></p>
-      </article>
+			<article id="entry-2026-01-14">
+				<h3>Woensdag 14 januari 2026</h3>
+				<h4>Daily Checkout – Animatie ontwerpen</h4>
 
-      <article id="2026-01-14-dag">
+				<p>
+					Tijdens de checkout kregen we het onderwerp <strong>Animatie ontwerpen</strong>.
+					Op het scherm stond dat we moesten dubbelchecken welk animatieprincipe
+					we hebben opgenomen in onze <strong>User Story issue</strong>.
+					Daarnaast moesten we in onze Learning Journal drie nieuwe CSS-properties
+					beschrijven, twee Disney-animatieprincipes noemen die we nog niet helemaal
+					begrijpen, en één animatieprincipe kiezen dat we later toevoegen aan onze
+					persoonlijke website (assessment week).
+				</p>
 
-        <h3>Woensdag 14 januari 2026</h3>
-        <h4>Daily Checkout – Animatie ontwerpen</h4>
+				<h5>Dubbelcheck: welk animatieprincipe heb ik opgenomen in mijn User Story issue?</h5>
+				<p>
+					Ik heb het animatieprincipe <strong>Feedback</strong> opgenomen.
+					Dit betekent dat de gebruiker direct visuele terugkoppeling krijgt na
+					een actie (bijvoorbeeld een knop die kort "active" aanvoelt, een menu dat
+					soepel open/dicht gaat, of een succes-state na een klik).
+					Hierdoor begrijpt de gebruiker beter wat er gebeurt.
+				</p>
 
-        <p>
-          Tijdens de checkout kregen we het onderwerp <strong>Animatie ontwerpen</strong>.
-          Op het scherm stond dat we moesten dubbelchecken welk animatieprincipe
-          we hebben opgenomen in onze <strong>User Story issue</strong>.
-          Daarnaast moesten we in onze Learning Journal drie nieuwe CSS-properties
-          beschrijven, twee Disney-animatieprincipes noemen die we nog niet helemaal
-          begrijpen, en één animatieprincipe kiezen dat we later toevoegen aan onze
-          persoonlijke website (assessment week).
-        </p>
+				<h5>3 nieuwe CSS-properties die ik nog niet (goed) kende</h5>
+				<ol>
+					<li>
+						<strong>animation-fill-mode</strong><br>
+						Hiermee bepaal je wat er met de styles gebeurt <em>voor</em> en
+						<em>na</em> de animatie. Handig als je wilt dat een element in de
+						eindpositie blijft staan (bijv. <code>forwards</code>).
+					</li>
+					<li>
+						<strong>animation-play-state</strong><br>
+						Hiermee kun je een animatie pauzeren of weer starten
+						(<code>paused</code> / <code>running</code>). Dit is handig voor
+						interactieve animaties, zoals pauzeren bij hover of via JavaScript.
+					</li>
+					<li>
+						<strong>transform-origin</strong><br>
+						Hiermee bepaal je het "draaipunt" van een <code>transform</code>
+						(zoals rotate/scale). Dit maakt animaties natuurlijker, bijvoorbeeld
+						een deur die vanaf de zijkant openzwaait.
+					</li>
+				</ol>
 
-        <h5>Dubbelcheck: welk animatieprincipe heb ik opgenomen in mijn User Story issue?</h5>
-        <p>
-          Ik heb het animatieprincipe <strong>Feedback</strong> opgenomen.
-          Dit betekent dat de gebruiker direct visuele terugkoppeling krijgt na
-          een actie (bijvoorbeeld een knop die kort "active" aanvoelt, een menu dat
-          soepel open/dicht gaat, of een succes-state na een klik).
-          Hierdoor begrijpt de gebruiker beter wat er gebeurt.
-        </p>
+				<h5>2 Disney-animatieprincipes die ik nog niet helemaal begrijp</h5>
+				<ul>
+					<li>
+						<strong>Follow Through / Overlapping Action</strong><br>
+						Ik snap het idee, maar ik vind het lastig om te bepalen hoeveel
+						"nabeweging" nog prettig is in UI-animaties zonder dat het te druk wordt.
+					</li>
+					<li>
+						<strong>Arcs</strong><br>
+						Ik begrijp dat beweging vaak in een boog gaat (natuurlijker dan rechte
+						lijnen), maar ik weet nog niet goed hoe ik dit praktisch toepas in
+						web-animaties (CSS/JS).
+					</li>
+				</ul>
 
-        <h5>3 nieuwe CSS-properties die ik nog niet (goed) kende</h5>
-        <ol>
-          <li>
-            <strong>animation-fill-mode</strong><br>
-            Hiermee bepaal je wat er met de styles gebeurt <em>voor</em> en
-            <em>na</em> de animatie. Handig als je wilt dat een element in de
-            eindpositie blijft staan (bijv. <code>forwards</code>).
-          </li>
-          <li>
-            <strong>animation-play-state</strong><br>
-            Hiermee kun je een animatie pauzeren of weer starten
-            (<code>paused</code> / <code>running</code>). Dit is handig voor
-            interactieve animaties, zoals pauzeren bij hover of via JavaScript.
-          </li>
-          <li>
-            <strong>transform-origin</strong><br>
-            Hiermee bepaal je het "draaipunt" van een <code>transform</code>
-            (zoals rotate/scale). Dit maakt animaties natuurlijker, bijvoorbeeld
-            een deur die vanaf de zijkant openzwaait.
-          </li>
-        </ol>
+				<h5>1 animatieprincipe dat ik ga toevoegen aan mijn persoonlijke website (assessment week)</h5>
+				<p>
+					Ik wil het principe <strong>Easing (Timing / Spacing)</strong> toevoegen
+					aan mijn persoonlijke website. Dus niet "snelle harde" bewegingen, maar
+					vloeiende overgangen met bijvoorbeeld <code>ease-out</code> of een
+					<code>cubic-bezier()</code>.
+				</p>
+				<footer>
+					<a href="../topics.html#animation">Animatie & interactie</a>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+					<a href="../topics.html#css">CSS & layout</a>
+				</footer>
+			</article>
 
-        <h5>2 Disney-animatieprincipes die ik nog niet helemaal begrijp</h5>
-        <ul>
-          <li>
-            <strong>Follow Through / Overlapping Action</strong><br>
-            Ik snap het idee, maar ik vind het lastig om te bepalen hoeveel
-            "nabeweging" nog prettig is in UI-animaties zonder dat het te druk wordt.
-          </li>
-          <li>
-            <strong>Arcs</strong><br>
-            Ik begrijp dat beweging vaak in een boog gaat (natuurlijker dan rechte
-            lijnen), maar ik weet nog niet goed hoe ik dit praktisch toepas in
-            web-animaties (CSS/JS).
-          </li>
-        </ul>
+			<article id="entry-2026-01-16">
+				<h3>Vrijdag 16 januari 2026</h3>
+				<h4>Daily Checkout – Sprint 6</h4>
 
-        <h5>1 animatieprincipe dat ik ga toevoegen aan mijn persoonlijke website (assessment week)</h5>
-        <p>
-          Ik wil het principe <strong>Easing (Timing / Spacing)</strong> toevoegen
-          aan mijn persoonlijke website. Dus niet "snelle harde" bewegingen, maar
-          vloeiende overgangen met bijvoorbeeld <code>ease-out</code> of een
-          <code>cubic-bezier()</code>.
-        </p>
-        <p class="tags"><a href="../onderwerpen.html#animatie">Animatie & interactie</a><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a><a href="../onderwerpen.html#css">CSS & layout</a></p>
-      </article>
+				<p>
+					Tijdens de les werd het checkout-scherm getoond met reflectievragen voor
+					Sprint 6. Op het scherm stond dat we moesten terugkijken op de User Test
+					uit sprint 5, benoemen wat er verbeterd is, en vooruitkijken naar de
+					planning en roadmap.
+				</p>
 
-      <article id="2026-01-16-dag">
+				<h5>Wat heb ik meegenomen uit de User Test van sprint 5?</h5>
+				<ul>
+					<li>Ik heb geleerd dat gebruikers duidelijke visuele feedback nodig hebben na een klik.</li>
+					<li>Labels en benamingen moeten consistenter zijn om verwarring te voorkomen.</li>
+					<li>Focus-states zijn belangrijk voor toetsenbordgebruik en toegankelijkheid.</li>
+				</ul>
 
-        <h3>Vrijdag 16 januari 2026</h3>
-        <h4>Daily Checkout – Sprint 6</h4>
+				<h5>Planning Roadmap</h5>
+				<ul>
+					<li>Een laatste testmoment met een gebruiker</li>
+					<li>Feedback verwerken in code en documentatie</li>
+					<li>Controle op toegankelijkheid en consistentie</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+					<a href="../topics.html#design">Ontwerp & UX</a>
+					<a href="../topics.html#reflection">Reflectie & zelftests</a>
+				</footer>
+			</article>
 
-        <p>
-          Tijdens de les werd het checkout-scherm getoond met reflectievragen voor
-          Sprint 6. Op het scherm stond dat we moesten terugkijken op de User Test
-          uit sprint 5, benoemen wat er verbeterd is, en vooruitkijken naar de
-          planning en roadmap.
-        </p>
+			<article id="entry-2026-01-19">
+				<h3>Maandag 19 januari 2026</h3>
+				<h4>Daily Checkout – Code conventies / refactoring</h4>
 
-        <h5>Wat heb ik meegenomen uit de User Test van sprint 5?</h5>
-        <ul>
-          <li>Ik heb geleerd dat gebruikers duidelijke visuele feedback nodig hebben na een klik.</li>
-          <li>Labels en benamingen moeten consistenter zijn om verwarring te voorkomen.</li>
-          <li>Focus-states zijn belangrijk voor toetsenbordgebruik en toegankelijkheid.</li>
-        </ul>
+				<h5>Met welke code conventies heb ik nog moeite? Hoe komt dat?</h5>
+				<p>
+					Ik heb soms nog moeite met het consequent toepassen van code conventies,
+					vooral bij grotere bestanden. Dan vergeet ik soms om alles netjes te
+					groeperen of om dezelfde naamgeving overal door te voeren.
+				</p>
 
-        <h5>Planning Roadmap</h5>
-        <ul>
-          <li>Een laatste testmoment met een gebruiker</li>
-          <li>Feedback verwerken in code en documentatie</li>
-          <li>Controle op toegankelijkheid en consistentie</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a><a href="../onderwerpen.html#ontwerp">Ontwerp & UX</a><a href="../onderwerpen.html#reflectie">Reflectie & zelftests</a></p>
-      </article>
+				<h5>Hoeveel tijd zou ik in een sprint moeten plannen voor refactoring?</h5>
+				<p>
+					Ik denk dat het realistisch is om tijdens een sprint ongeveer
+					<strong>20 tot 30 procent</strong> van mijn tijd te reserveren voor refactoring.
+				</p>
+				<footer>
+					<a href="../topics.html#workflow">Samenwerken & werkwijze</a>
+					<a href="../topics.html#data">Data & server</a>
+				</footer>
+			</article>
 
-      <article id="2026-01-19-dag">
+			<article id="entry-2026-01-21">
+				<h3>Woensdag 21 januari 2026</h3>
+				<h4>Daily Checkout – CSS Tricks</h4>
 
-        <h3>Maandag 19 januari 2026</h3>
-        <h4>Daily Checkout – Code conventies / refactoring</h4>
+				<p>
+					Vandaag heb ik gewerkt met één van de vijf CSS-tricks die we hebben besproken.
+					Ik heb specifiek de trick <strong>"Mobiele hoogte fixen met dvh"</strong>
+					toegepast en onderzocht in mijn project.
+				</p>
 
-        <h5>Met welke code conventies heb ik nog moeite? Hoe komt dat?</h5>
-        <p>
-          Ik heb soms nog moeite met het consequent toepassen van code conventies,
-          vooral bij grotere bestanden. Dan vergeet ik soms om alles netjes te
-          groeperen of om dezelfde naamgeving overal door te voeren.
-        </p>
-
-        <h5>Hoeveel tijd zou ik in een sprint moeten plannen voor refactoring?</h5>
-        <p>
-          Ik denk dat het realistisch is om tijdens een sprint ongeveer
-          <strong>20 tot 30 procent</strong> van mijn tijd te reserveren voor refactoring.
-        </p>
-        <p class="tags"><a href="../onderwerpen.html#werkwijze">Samenwerken & werkwijze</a><a href="../onderwerpen.html#data">Data & server</a></p>
-      </article>
-
-      <article id="2026-01-21-dag">
-
-        <h3>Woensdag 21 januari 2026</h3>
-        <h4>Daily Checkout – CSS Tricks</h4>
-
-        <p>
-          Vandaag heb ik gewerkt met één van de vijf CSS-tricks die we hebben besproken.
-          Ik heb specifiek de trick <strong>"Mobiele hoogte fixen met dvh"</strong>
-          toegepast en onderzocht in mijn project.
-        </p>
-
-        <h5>Oplossing</h5>
-        <pre><code>height: 100vh;
+				<h5>Oplossing</h5>
+				<pre><code>height: 100vh;
 height: 100dvh;</code></pre>
 
-        <p>
-          <strong>Uitleg:</strong> <code>dvh</code> (dynamic viewport height)
-          houdt rekening met de dynamische hoogte van de browser op mobiel.
-        </p>
-        <p class="tags"><a href="../onderwerpen.html#css">CSS & layout</a></p>
-      </article>
+				<p>
+					<strong>Uitleg:</strong> <code>dvh</code> (dynamic viewport height)
+					houdt rekening met de dynamische hoogte van de browser op mobiel.
+				</p>
+				<footer>
+					<a href="../topics.html#css">CSS & layout</a>
+				</footer>
+			</article>
 
-      <article id="2026-01-23-dag">
+			<article id="entry-2026-01-23">
+				<h3>Vrijdag 23 januari 2026</h3>
+				<h4>Overzicht van mijn kennis tot nu toe</h4>
+				<ul>
+					<li>Ik weet hoe ik met GitHub iteratief kan werken (fork, clone, commit, push/pull, merge, conflicts). 🍗</li>
+					<li>Ik weet hoe HTML en CSS werken (structuur, selectors, units, combinators). 🍗</li>
+					<li>Ik kan layout modes kiezen en combineren (Grid/Flex). 🤓</li>
+					<li>Ik weet wat WCAG is en hoe ik audits kan doen. 🍗</li>
+					<li>Ik kan met JavaScript DOM selecteren en events gebruiken (querySelector, addEventListener, classList). 🤓</li>
+				</ul>
+				<footer>
+					<a href="../topics.html#javascript">JavaScript</a>
+					<a href="../topics.html#css">CSS & layout</a>
+					<a href="../topics.html#accessibility">Toegankelijkheid</a>
+				</footer>
+			</article>
+		</section>
 
-        <h3>Vrijdag 23 januari 2026</h3>
-        <h4>Overzicht van mijn kennis tot nu toe</h4>
-        <ul>
-          <li>Ik weet hoe ik met GitHub iteratief kan werken (fork, clone, commit, push/pull, merge, conflicts). 🍗</li>
-          <li>Ik weet hoe HTML en CSS werken (structuur, selectors, units, combinators). 🍗</li>
-          <li>Ik kan layout modes kiezen en combineren (Grid/Flex). 🤓</li>
-          <li>Ik weet wat WCAG is en hoe ik audits kan doen. 🍗</li>
-          <li>Ik kan met JavaScript DOM selecteren en events gebruiken (querySelector, addEventListener, classList). 🤓</li>
-        </ul>
-        <p class="tags"><a href="../onderwerpen.html#javascript">JavaScript</a><a href="../onderwerpen.html#css">CSS & layout</a><a href="../onderwerpen.html#toegankelijkheid">Toegankelijkheid</a></p>
-      </article>
+		<nav>
+			<a href="../semester-1/sprint-05-fix-the-flow.html"><small>vorige</small> Sprint 5 · Fix the Flow</a>
+			<a href="../semester-2/sprint-07-connect-your-tribe.html"><small>volgende</small> Sprint 7 · Connect Your Tribe</a>
+		</nav>
+	</main>
 
-    </div>
-
-    <nav class="buren" aria-label="Andere sprints">
-      <a class="vorige" href="../semester-1/sprint-05-fix-the-flow.html"><span>vorige</span> Sprint 5 · Fix the Flow</a>
-      <a class="volgende" href="../semester-2/sprint-07-connect-your-tribe.html"><span>volgende</span> Sprint 7 · Connect Your Tribe</a>
-    </nav>
-  </main>
-  <footer class="voet">
-    <p>Een tuin groeit nooit helemaal af. Deze ook niet.</p>
-    <p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
-  </footer>
+	<footer>
+		<p>Een tuin is nooit helemaal af. Deze ook niet.</p>
+		<p><a href="https://programma.fdnd.nl/">programma.fdnd.nl</a></p>
+	</footer>
 </body>
 </html>
