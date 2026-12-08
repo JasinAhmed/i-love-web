@@ -1,0 +1,281 @@
+/* =========================================================
+   LEVEN IN DE TUIN
+   kleuren per semester + animaties
+   ========================================================= */
+
+
+/* KLEUR PER SEMESTER */
+/* ik overschrijf --mos en --blad, dan pakt alles de goede kleur */
+
+#semester-1,
+.semester-1,
+article:has(.tags a[href^="semester-1/"]),
+li:has(> a[href^="semester-1/"]) {
+  --mos: light-dark(#3d7a35, #9fd27f);
+  --blad: light-dark(#86bf5e, #6fa84b);
+}
+
+#semester-2,
+.semester-2,
+article:has(.tags a[href^="semester-2/"]),
+li:has(> a[href^="semester-2/"]) {
+  --mos: light-dark(#8a5d00, #f2c14e);
+  --blad: light-dark(#e9b334, #c9952a);
+}
+
+#semester-3,
+.semester-3,
+article:has(.tags a[href^="semester-3/"]),
+li:has(> a[href^="semester-3/"]) {
+  --mos: light-dark(#b4492a, #f0916a);
+  --blad: light-dark(#e98250, #c76a40);
+}
+
+#semester-4,
+.semester-4,
+article:has(.tags a[href^="semester-4/"]),
+li:has(> a[href^="semester-4/"]) {
+  --mos: light-dark(#3e6596, #93b7e6);
+  --blad: light-dark(#7ea6d8, #5b86bb);
+}
+
+/* een gekleurd streepje voor de items in de lijstjes */
+.laatst li:has(> a[href^="semester-"]) {
+  border-left: 3px solid var(--blad);
+  padding-left: .75rem;
+}
+
+.tags a {
+  background: color-mix(in srgb, var(--blad) 22%, transparent);
+  color: var(--inkt);
+}
+
+.colleges {
+  border-left-color: var(--blad);
+  background: color-mix(in srgb, var(--blad) 10%, var(--vlak));
+}
+
+.bed a:hover {
+  background: color-mix(in srgb, var(--blad) 16%, transparent);
+}
+
+.status.geoogst::before { background: var(--mos); }
+
+.onderwerpen a:hover {
+  background: color-mix(in srgb, var(--blad) 20%, var(--vlak));
+}
+
+/* in de welkom-tekst een regenboogje van alle semesters */
+.welkom h1 {
+  background: linear-gradient(90deg, #3d7a35, #c99a1c 35%, #c4532b 65%, #3e6596);
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .welkom h1 {
+    background-image: linear-gradient(90deg, #9fd27f, #f2c14e 35%, #f0916a 65%, #93b7e6);
+  }
+}
+
+
+/* LINKS */
+
+a {
+  transition: color .2s, text-decoration-color .2s;
+}
+
+a:hover {
+  text-decoration-style: wavy;
+}
+
+.logo::before {
+  transition: rotate .4s;
+}
+
+.logo:hover::before {
+  rotate: 90deg;
+}
+
+.tags a,
+.onderwerpen a,
+.buren a {
+  transition: translate .2s, background .2s, border-color .2s;
+}
+
+.tags a:hover,
+.onderwerpen a:hover,
+.buren a:hover {
+  translate: 0 -2px;
+}
+
+
+/* NU AAN HET GROEIEN – bolletje dat klopt */
+
+.nu span::before {
+  content: "";
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  margin-right: .4rem;
+  border-radius: 50%;
+  background: var(--blad);
+  animation: kloppen 1.6s ease-out infinite;
+}
+
+@keyframes kloppen {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blad) 70%, transparent); }
+  100% { box-shadow: 0 0 0 .6rem transparent; }
+}
+
+.nu {
+  transition: translate .2s, box-shadow .2s;
+}
+
+.nu:hover {
+  translate: 0 -3px;
+  box-shadow: 0 6px 0 -2px var(--blad);
+}
+
+
+/* PLANTJES GROEIEN ALS JE SCROLLT */
+
+@supports (animation-timeline: view()) {
+  .bed .plant:not(.zaad) {
+    transform-origin: bottom;
+    animation: groei linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .bed .plant.zaad {
+    animation: plop linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+
+  /* de lijn onder elk semester tekent zichzelf */
+  .semester h2 {
+    border-bottom: none;
+    position: relative;
+  }
+
+  .semester h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--mos), var(--blad));
+    transform-origin: left;
+    animation: tekenen linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 40%;
+  }
+}
+
+@keyframes groei {
+  from { scale: 1 0; }
+}
+
+@keyframes plop {
+  from { scale: 0; }
+}
+
+@keyframes tekenen {
+  from { scale: 0 1; }
+}
+
+/* het plantje van de sprint die nu loopt wiegt heen en weer */
+.groeit .plant.zaad {
+  background: var(--blad);
+  animation: kloppen 1.6s ease-out infinite;
+}
+
+
+/* DE LIJN VAN HET JOURNAL GROEIT MEE MET SCROLLEN */
+
+.journal {
+  position: relative;
+}
+
+@supports (animation-timeline: scroll()) {
+  .journal::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--blad);
+    transform-origin: top;
+    animation: lijn linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* bolletjes kleuren in als het stukje in beeld komt */
+  .journal article::before {
+    animation: inkleuren linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 40%;
+  }
+}
+
+@keyframes lijn {
+  from { scale: 1 0; }
+}
+
+@keyframes inkleuren {
+  to {
+    background: var(--blad);
+    border-color: var(--blad);
+  }
+}
+
+
+/* VIEW TRANSITIONS TUSSEN PAGINA'S */
+/* de naam van de sprint schuift van de tuin naar de sprintpagina */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.3, .7, .2, 1);
+}
+
+
+/* BLAADJES (worden met GSAP gemaakt in scripts/tuin.js) */
+
+.blaadjes {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.blaadjes span {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 9px;
+  border-radius: 0 100%;
+  opacity: .55;
+}
+
+
+/* MINDER BEWEGING ALS IEMAND DAT WIL */
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .blaadjes {
+    display: none;
+  }
+}
